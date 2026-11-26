@@ -1,0 +1,81 @@
+table sim_allocation
+	lineageTag: 60fa7394-8632-5152-801c-7eb356ae61e8
+
+	column total_monthly_budget
+		dataType: int64
+		formatString: 0
+		lineageTag: 121cbd67-f0e3-5bb7-a40f-dac7516ee7aa
+		summarizeBy: none
+		sourceColumn: total_monthly_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 7b357571-d7f5-58a4-be1a-6703bf6276d7
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column allocated_budget
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2287045a-81d9-5d6e-8abd-fa0c0f059e71
+		summarizeBy: sum
+		sourceColumn: allocated_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column share
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2b543030-2bee-5d60-a1d0-fc93bcb57ebc
+		summarizeBy: sum
+		sourceColumn: share
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_monthly_revenue
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c6c4a586-7aa3-5a01-b0ba-17a1d4afbcdd
+		summarizeBy: sum
+		sourceColumn: expected_monthly_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_monthly_profit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 44d8119b-0a62-5bcd-a093-0ad150dc5d99
+		summarizeBy: sum
+		sourceColumn: expected_monthly_profit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sim_allocation = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "sim_allocation.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // empty cells become null before typing
+				    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {
+				        {"total_monthly_budget", Int64.Type},
+				        {"product_name", type text},
+				        {"allocated_budget", type number},
+				        {"share", type number},
+				        {"expected_monthly_revenue", type number},
+				        {"expected_monthly_profit", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

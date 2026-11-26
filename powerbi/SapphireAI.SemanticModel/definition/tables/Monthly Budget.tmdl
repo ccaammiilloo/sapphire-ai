@@ -1,0 +1,26 @@
+table 'Monthly Budget'
+	lineageTag: 366367b0-fb1f-54d3-b120-75e920682c07
+
+	measure 'Monthly Budget Value' = SELECTEDVALUE ( 'Monthly Budget'[Monthly Budget], 56000 )
+		formatString: #,0
+		displayFolder: What If
+		lineageTag: a5bcab46-dcb9-5286-9268-bef193f5efd7
+
+	column 'Monthly Budget'
+		dataType: int64
+		formatString: $#,0
+		lineageTag: 5f395335-87f2-527b-8239-a1195c7c7ab9
+		summarizeBy: none
+		sourceColumn: [Monthly Budget]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Monthly Budget' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 0, 150000, 1000 ), "Monthly Budget", [Value] )

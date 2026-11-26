@@ -17,7 +17,7 @@ TABLES = {
     "sim_recommendation": "SELECT * FROM sim_recommendation",
     "forecast_monthly": "SELECT * FROM forecast_monthly",
     "forecast_accuracy": "SELECT * FROM forecast_accuracy",
-    "fact_alerts": "SELECT * FROM fact_alerts",
+    "fact_alerts": "SELECT *, week_start = (SELECT MAX(week_start) FROM fact_alerts) AS is_latest_week FROM fact_alerts",
     "ai_insights": "SELECT * FROM ai_insights",
 }
 

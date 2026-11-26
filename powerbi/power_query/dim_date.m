@@ -9,8 +9,8 @@ let
     ),
     Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
     // empty cells become null before typing
-    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
-    Typed = Table.TransformColumnTypes(Nulls, {
+    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+    Typed = Table.TransformColumnTypes(NoBlanks, {
         {"date_key", Int64.Type},
         {"date", type date},
         {"year", Int64.Type},

@@ -1,0 +1,71 @@
+table dim_channel
+	lineageTag: f75a21d8-2eae-53e8-a970-628fa976bb70
+
+	column channel_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 920ca171-8e0f-53e8-a967-2aa82f1cb8d4
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_name
+		dataType: string
+		lineageTag: f50c82d7-9f21-5b81-bf2b-c02e9265b72e
+		summarizeBy: none
+		sourceColumn: channel_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_type
+		dataType: string
+		lineageTag: ab5dfb10-fcff-54e9-9818-2bbf4eae12f0
+		summarizeBy: none
+		sourceColumn: channel_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_cpm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cc55088f-1c48-5536-86b9-05fa1c437033
+		summarizeBy: sum
+		sourceColumn: base_cpm
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_ctr
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c04fea04-d851-54dc-8aef-3e88bce519e1
+		summarizeBy: sum
+		sourceColumn: base_ctr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_channel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "dim_channel.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // empty cells become null before typing
+				    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {
+				        {"channel_key", Int64.Type},
+				        {"channel_name", type text},
+				        {"channel_type", type text},
+				        {"base_cpm", type number},
+				        {"base_ctr", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

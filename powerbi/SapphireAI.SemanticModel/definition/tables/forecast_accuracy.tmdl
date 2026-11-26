@@ -1,0 +1,110 @@
+table forecast_accuracy
+	lineageTag: e1ba1909-b01e-57dd-b17c-83c2383ab09f
+
+	column product_name
+		dataType: string
+		lineageTag: 4b9c3021-1318-5ffe-83ca-ebaedf213b94
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 1b4443de-0869-5d6a-9148-16284743eeeb
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column holdout_months
+		dataType: int64
+		formatString: 0
+		lineageTag: 328ef639-bb17-5105-949b-49b7e7d7ef7a
+		summarizeBy: none
+		sourceColumn: holdout_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column mape
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8eacd05c-91e4-568f-acea-9df6c50a6f75
+		summarizeBy: sum
+		sourceColumn: mape
+
+		annotation SummarizationSetBy = Automatic
+
+	column r_squared
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 90f06bd8-3bc9-5112-a8e3-0c1e509a2444
+		summarizeBy: sum
+		sourceColumn: r_squared
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_trend_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b9bd9927-7fda-5d97-89ca-81c4644b6713
+		summarizeBy: sum
+		sourceColumn: monthly_trend_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column next_6m_forecast
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4348df08-751d-5e91-ad70-0c32ac2b7588
+		summarizeBy: sum
+		sourceColumn: next_6m_forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_6m_actual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eefc0709-1c49-5b83-adc6-5cc4b08958f4
+		summarizeBy: sum
+		sourceColumn: last_6m_actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column growth_vs_last_6m
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 701778c5-d036-5cc5-b2eb-2b38e936e6fa
+		summarizeBy: sum
+		sourceColumn: growth_vs_last_6m
+
+		annotation SummarizationSetBy = Automatic
+
+	partition forecast_accuracy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "forecast_accuracy.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // empty cells become null before typing
+				    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {
+				        {"product_name", type text},
+				        {"metric", type text},
+				        {"holdout_months", Int64.Type},
+				        {"mape", type number},
+				        {"r_squared", type number},
+				        {"monthly_trend_pct", type number},
+				        {"next_6m_forecast", type number},
+				        {"last_6m_actual", type number},
+				        {"growth_vs_last_6m", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

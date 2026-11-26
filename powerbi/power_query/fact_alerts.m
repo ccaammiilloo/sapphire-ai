@@ -9,8 +9,8 @@ let
     ),
     Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
     // empty cells become null before typing
-    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
-    Typed = Table.TransformColumnTypes(Nulls, {
+    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+    Typed = Table.TransformColumnTypes(NoBlanks, {
         {"week_start", type date},
         {"product_name", type text},
         {"channel_name", type text},
@@ -23,7 +23,8 @@ let
         {"z_score", type number},
         {"severity", type text},
         {"likely_driver", type text},
-        {"alert_id", Int64.Type}
+        {"alert_id", Int64.Type},
+        {"is_latest_week", type logical}
     }, "en-US")
 in
     Typed

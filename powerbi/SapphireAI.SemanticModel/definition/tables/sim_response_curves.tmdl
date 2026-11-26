@@ -1,0 +1,111 @@
+table sim_response_curves
+	lineageTag: b20ae49a-9a62-5045-ae21-29a6fe86f57f
+
+	column product_name
+		dataType: string
+		lineageTag: 44495ccc-8111-5f9a-8907-fd9c61bfd6e3
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column beta
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 827ac563-c298-51c2-b71e-cafc8c721ab9
+		summarizeBy: sum
+		sourceColumn: beta
+
+		annotation SummarizationSetBy = Automatic
+
+	column beta_se
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a1ad47fc-abfd-551e-a442-ba43d50bdc8e
+		summarizeBy: sum
+		sourceColumn: beta_se
+
+		annotation SummarizationSetBy = Automatic
+
+	column a
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3b541d7b-3990-560d-a134-786598243c7a
+		summarizeBy: sum
+		sourceColumn: a
+
+		annotation SummarizationSetBy = Automatic
+
+	column contribution_margin
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 554bfa67-3012-566b-ade0-30fe51db6701
+		summarizeBy: sum
+		sourceColumn: contribution_margin
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_sigma
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d8cd8fc7-98ff-5ce1-999c-e1a23846a084
+		summarizeBy: sum
+		sourceColumn: monthly_sigma
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_monthly_spend
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 54cc67d3-e342-5d80-b0ac-48f869772770
+		summarizeBy: sum
+		sourceColumn: current_monthly_spend
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_monthly_revenue
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b6456beb-5058-5485-8bde-dd4ce6214e01
+		summarizeBy: sum
+		sourceColumn: current_monthly_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	column optimal_monthly_budget
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec0eb4de-5307-5c07-992b-e221a77884fc
+		summarizeBy: sum
+		sourceColumn: optimal_monthly_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sim_response_curves = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "sim_response_curves.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // empty cells become null before typing
+				    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {
+				        {"product_name", type text},
+				        {"beta", type number},
+				        {"beta_se", type number},
+				        {"a", type number},
+				        {"contribution_margin", type number},
+				        {"monthly_sigma", type number},
+				        {"current_monthly_spend", type number},
+				        {"current_monthly_revenue", type number},
+				        {"optimal_monthly_budget", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

@@ -1,0 +1,130 @@
+table sim_budget_curve
+	lineageTag: 84a72476-7c90-5fc7-b6e0-435357216d33
+
+	column product_name
+		dataType: string
+		lineageTag: ac9362f0-42da-5f44-ae4b-b5d6f562eb8a
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario
+		dataType: string
+		lineageTag: 76180fa6-290c-58b9-8d14-28e6e656efda
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_budget
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 77026c2e-8c1a-50a5-ab9e-2d9923ae1216
+		summarizeBy: sum
+		sourceColumn: monthly_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 095f7638-98b9-50d3-8610-a771ca5d351a
+		summarizeBy: sum
+		sourceColumn: revenue_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_p10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4ac74f57-3052-5783-8ba0-c080c0513ff0
+		summarizeBy: sum
+		sourceColumn: profit_p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 649efe26-2a8d-5abd-ab2c-46adb8e49e10
+		summarizeBy: sum
+		sourceColumn: profit_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_p90
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2274ede8-d74e-5237-92fa-2045755d5b3f
+		summarizeBy: sum
+		sourceColumn: profit_p90
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c1d376c8-90c6-5b86-abaa-3181ef8ce9f9
+		summarizeBy: sum
+		sourceColumn: roi_p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e31cb4b8-4de0-57f7-bab4-7d99792d03a3
+		summarizeBy: sum
+		sourceColumn: roi_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p90
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 01c88e90-d65c-5200-bab3-0c50842f074c
+		summarizeBy: sum
+		sourceColumn: roi_p90
+
+		annotation SummarizationSetBy = Automatic
+
+	column prob_profit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bf820fc6-bd64-5367-b33a-a1ea0f722172
+		summarizeBy: sum
+		sourceColumn: prob_profit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sim_budget_curve = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "sim_budget_curve.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // empty cells become null before typing
+				    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {
+				        {"product_name", type text},
+				        {"scenario", type text},
+				        {"monthly_budget", type number},
+				        {"revenue_p50", type number},
+				        {"profit_p10", type number},
+				        {"profit_p50", type number},
+				        {"profit_p90", type number},
+				        {"roi_p10", type number},
+				        {"roi_p50", type number},
+				        {"roi_p90", type number},
+				        {"prob_profit", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

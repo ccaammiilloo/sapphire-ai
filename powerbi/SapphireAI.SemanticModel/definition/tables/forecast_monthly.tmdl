@@ -1,0 +1,131 @@
+table forecast_monthly
+	lineageTag: 2d778fb7-3d5e-5440-b775-571a4d880802
+
+	column month_start
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 21744ec4-d3c4-5cbc-8c7d-c06117f57266
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_name
+		dataType: string
+		lineageTag: 28e39a8d-be49-5835-965b-9aa72cd8db62
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 84ee906b-f777-5a51-87e4-dd2963f68f10
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5041cf16-0a13-5c7d-abe7-36f27ee447ed
+		summarizeBy: sum
+		sourceColumn: actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column fitted
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5eec7c48-88bc-55eb-a085-9e29eb019c18
+		summarizeBy: sum
+		sourceColumn: fitted
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1dfa0728-d4ff-56f7-91cd-c1d91d41d525
+		summarizeBy: sum
+		sourceColumn: forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column lower_80
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 759b9ce7-63d9-599a-b72a-9147ec739324
+		summarizeBy: sum
+		sourceColumn: lower_80
+
+		annotation SummarizationSetBy = Automatic
+
+	column upper_80
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 78569f7b-11a7-533b-a2fa-b1e22a9608dd
+		summarizeBy: sum
+		sourceColumn: upper_80
+
+		annotation SummarizationSetBy = Automatic
+
+	column lower_95
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 299e2268-37c3-541d-99b0-42507550c7ff
+		summarizeBy: sum
+		sourceColumn: lower_95
+
+		annotation SummarizationSetBy = Automatic
+
+	column upper_95
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b10d02f7-e85d-5648-ac3b-f94d8c5b428e
+		summarizeBy: sum
+		sourceColumn: upper_95
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_future
+		dataType: boolean
+		lineageTag: 0e9a0048-cd79-5ccd-8fce-7f98a791ec8f
+		summarizeBy: none
+		sourceColumn: is_future
+
+		annotation SummarizationSetBy = Automatic
+
+	partition forecast_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "forecast_monthly.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // empty cells become null before typing
+				    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {
+				        {"month_start", type date},
+				        {"product_name", type text},
+				        {"metric", type text},
+				        {"actual", type number},
+				        {"fitted", type number},
+				        {"forecast", type number},
+				        {"lower_80", type number},
+				        {"upper_80", type number},
+				        {"lower_95", type number},
+				        {"upper_95", type number},
+				        {"is_future", type logical}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

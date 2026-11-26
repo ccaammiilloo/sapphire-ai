@@ -1,0 +1,6 @@
+expression DataFolder = "C:\SapphireAI\data\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 70aaa3ed-c522-5ace-8e29-1cd61e867f4c
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation

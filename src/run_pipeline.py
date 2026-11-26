@@ -4,7 +4,8 @@ import sys
 from pathlib import Path
 
 STEPS = ["generate_data.py", "build_warehouse.py", "simulate.py", "forecast.py",
-         "alerts.py", "export_powerbi.py", "gen_powerquery.py", "render_previews.py"]
+         "alerts.py", "export_powerbi.py", "gen_powerquery.py", "build_pbip.py",
+         "render_previews.py"]
 
 if __name__ == "__main__":
     here = Path(__file__).parent

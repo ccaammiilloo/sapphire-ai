@@ -31,8 +31,8 @@ def m_script(name, cols):
     ),
     Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
     // empty cells become null before typing
-    Nulls = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
-    Typed = Table.TransformColumnTypes(Nulls, {{
+    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+    Typed = Table.TransformColumnTypes(NoBlanks, {{
         {types}
     }}, "en-US")
 in

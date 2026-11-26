@@ -1,0 +1,47 @@
+relationship fe7d0cfc-4a6d-5aab-b080-529914de7f77
+	fromColumn: fact_campaign_daily.date_key
+	toColumn: dim_date.date_key
+
+relationship 67ab2501-4c4a-5911-ae2c-6aee4342f638
+	fromColumn: fact_campaign_daily.product_key
+	toColumn: dim_product.product_key
+
+relationship 59b59dd8-0a0a-5852-bfde-9c072ac1eecc
+	fromColumn: fact_campaign_daily.channel_key
+	toColumn: dim_channel.channel_key
+
+relationship 16536971-31d6-5158-9951-9cbb680728fe
+	fromColumn: fact_campaign_daily.campaign_key
+	toColumn: dim_campaign.campaign_key
+
+relationship 810a6c64-edcd-5739-9772-88ecd23501a0
+	fromColumn: sim_response_curves.product_name
+	toColumn: dim_product.product_name
+
+relationship 0a3584d7-86bf-5b90-8075-140d017a6863
+	fromColumn: sim_scenarios.product_name
+	toColumn: dim_product.product_name
+
+relationship c102a957-588c-5959-b875-c07caa622381
+	fromColumn: sim_budget_curve.product_name
+	toColumn: dim_product.product_name
+
+relationship 9b642da3-c23b-53f8-aa1b-cd51fd423e73
+	fromColumn: forecast_monthly.month_start
+	toColumn: dim_date.date
+
+relationship 7d2160ac-80ac-5b57-af93-ac733b48ffe6
+	fromColumn: forecast_monthly.product_name
+	toColumn: dim_product.product_name
+
+relationship e9015708-1fdc-5442-bdba-7871037cf6a0
+	fromColumn: forecast_accuracy.product_name
+	toColumn: dim_product.product_name
+
+relationship d73b964b-5326-55af-8d3f-326124e4e6f6
+	fromColumn: fact_alerts.week_start
+	toColumn: dim_date.date
+
+relationship 29715b36-7439-5e01-bf64-a41e3dcc3f49
+	fromColumn: fact_alerts.product_name
+	toColumn: dim_product.product_name

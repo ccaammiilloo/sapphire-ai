@@ -1,5 +1,8 @@
 # Building the Power BI dashboard (about 60 to 90 minutes)
 
+> Fast path: open `SapphireAI.pbip` in this folder (see `OPEN_ME.md`). It already contains the model and all seven
+> pages. Use this guide only if the project does not open, or to rebuild or customize the report by hand.
+
 You need Windows with Power BI Desktop (free from the Microsoft Store). The repo was built on Linux, where a
 .pbix file cannot be authored, so this guide assembles it from the files in this folder.
 Look at `previews/*.png` first to see the target design.

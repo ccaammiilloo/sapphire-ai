@@ -61,69 +61,73 @@ ROAS vs Break Even = [ROAS] - [Break Even ROAS]
 // ---------- Folder: 5 Simulator (Monte Carlo tables from Python) ----------
 // Uses the disconnected table Scenario (see dashboard_spec.md) to pick a scenario.
 Selected Scenario = SELECTEDVALUE ( Scenario[Scenario], "Base" )
-Recommended Product = FIRSTNONBLANK ( sim_recommendation[recommended_product], 1 )
+Recommended Product = MAX ( sim_recommendation[recommended_product] )
 Recommended Monthly Budget = MAX ( sim_recommendation[recommended_monthly_budget] )
 Recommended Total Investment = MAX ( sim_recommendation[total_investment] )
 MC ROI P10 =
     VAR s = [Selected Scenario]
     VAR p = [Recommended Product]
-    RETURN CALCULATE ( MAX ( sim_scenarios[roi_p10] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
+    RETURN CALCULATE ( MAX ( sim_scenarios[roi_p10] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
 MC ROI P50 =
     VAR s = [Selected Scenario]
     VAR p = [Recommended Product]
-    RETURN CALCULATE ( MAX ( sim_scenarios[roi_p50] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
+    RETURN CALCULATE ( MAX ( sim_scenarios[roi_p50] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
 MC ROI P90 =
     VAR s = [Selected Scenario]
     VAR p = [Recommended Product]
-    RETURN CALCULATE ( MAX ( sim_scenarios[roi_p90] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
+    RETURN CALCULATE ( MAX ( sim_scenarios[roi_p90] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
 MC Profit P50 =
     VAR s = [Selected Scenario]
     VAR p = [Recommended Product]
-    RETURN CALCULATE ( MAX ( sim_scenarios[profit_p50] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
+    RETURN CALCULATE ( MAX ( sim_scenarios[profit_p50] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
 MC Probability of Profit =
     VAR s = [Selected Scenario]
     VAR p = [Recommended Product]
-    RETURN CALCULATE ( MAX ( sim_scenarios[prob_profit] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
-Budget Curve Profit P50 = SUM ( sim_budget_curve[profit_p50] )
-Budget Curve Profit P10 = SUM ( sim_budget_curve[profit_p10] )
-Budget Curve Profit P90 = SUM ( sim_budget_curve[profit_p90] )
+    RETURN CALCULATE ( MAX ( sim_scenarios[prob_profit] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
+Selected Sim Product =
+    // one product picked in the slicer, otherwise the recommended product
+    IF ( HASONEVALUE ( dim_product[product_name] ), VALUES ( dim_product[product_name] ), [Recommended Product] )
+Budget Curve Profit P50 =
+    VAR p = [Selected Sim Product]
+    RETURN CALCULATE ( SUM ( sim_budget_curve[profit_p50] ), sim_budget_curve[product_name] = p, REMOVEFILTERS ( dim_product ) )
+Budget Curve Profit P10 =
+    VAR p = [Selected Sim Product]
+    RETURN CALCULATE ( SUM ( sim_budget_curve[profit_p10] ), sim_budget_curve[product_name] = p, REMOVEFILTERS ( dim_product ) )
+Budget Curve Profit P90 =
+    VAR p = [Selected Sim Product]
+    RETURN CALCULATE ( SUM ( sim_budget_curve[profit_p90] ), sim_budget_curve[product_name] = p, REMOVEFILTERS ( dim_product ) )
+Allocated Budget = SUM ( sim_allocation[allocated_budget] )
+Allocation Expected Profit = SUM ( sim_allocation[expected_monthly_profit] )
 
 // ---------- Folder: 6 What If (live, driven by slicers) ----------
-// What if parameters (Modeling > New parameter > Numeric range):
-//   Monthly Budget: 0 to 150000, increment 1000, default 56000  -> table 'Monthly Budget'
-//   Horizon Months: 3 to 12, increment 1, default 6             -> table 'Horizon Months'
-// Use a single select product slicer on the page; sim_response_curves relates to dim_product.
+// What if parameters (tables 'Monthly Budget' 0 to 150000 step 1000, default 56000, and
+// 'Horizon Months' 3 to 12, default 6) provide [Monthly Budget Value] and [Horizon Months Value].
+// The simulation applies to one product: the product picked in the slicer, otherwise the recommended one.
 // Response curve: revenue = current revenue x level x (budget / current spend) ^ (beta + shift)
 WhatIf Revenue =
+    VAR p = [Selected Sim Product]
     VAR b = [Monthly Budget Value]
     VAR m = [Horizon Months Value]
     VAR lvl = SELECTEDVALUE ( Scenario[Level], 1 )
     VAR shift = SELECTEDVALUE ( Scenario[Beta Shift], 0 )
     RETURN
-        SUMX ( sim_response_curves,
+        SUMX ( FILTER ( ALL ( sim_response_curves ), sim_response_curves[product_name] = p ),
             sim_response_curves[current_monthly_revenue] * lvl
-                * POWER ( DIVIDE ( b, sim_response_curves[current_monthly_spend] ),
-                          sim_response_curves[beta] + shift ) ) * m
-WhatIf Investment = [Monthly Budget Value] * [Horizon Months Value] * DISTINCTCOUNT ( sim_response_curves[product_name] )
+                * POWER ( DIVIDE ( b, sim_response_curves[current_monthly_spend] ), sim_response_curves[beta] + shift ) ) * m
+WhatIf Investment = [Monthly Budget Value] * [Horizon Months Value]
 WhatIf Profit =
-    VAR b = [Monthly Budget Value]
-    VAR m = [Horizon Months Value]
-    VAR lvl = SELECTEDVALUE ( Scenario[Level], 1 )
-    VAR shift = SELECTEDVALUE ( Scenario[Beta Shift], 0 )
-    RETURN
-        SUMX ( sim_response_curves,
-            sim_response_curves[contribution_margin] * sim_response_curves[current_monthly_revenue] * lvl
-                * POWER ( DIVIDE ( b, sim_response_curves[current_monthly_spend] ),
-                          sim_response_curves[beta] + shift ) * m )
-            - [WhatIf Investment]
+    VAR p = [Selected Sim Product]
+    VAR margin = CALCULATE ( MAX ( sim_response_curves[contribution_margin] ), ALL ( sim_response_curves ), sim_response_curves[product_name] = p )
+    RETURN margin * [WhatIf Revenue] - [WhatIf Investment]
 WhatIf ROI = DIVIDE ( [WhatIf Profit], [WhatIf Investment] )
 WhatIf Marginal ROAS =
     // extra contribution from the next $1,000 per month, per $1 spent
+    VAR p = [Selected Sim Product]
     VAR b = [Monthly Budget Value]
-    VAR shift = SELECTEDVALUE ( Scenario[Beta Shift], 0 )
     VAR lvl = SELECTEDVALUE ( Scenario[Level], 1 )
+    VAR shift = SELECTEDVALUE ( Scenario[Beta Shift], 0 )
     RETURN
-        SUMX ( sim_response_curves,
+        SUMX ( FILTER ( ALL ( sim_response_curves ), sim_response_curves[product_name] = p ),
             sim_response_curves[contribution_margin] * sim_response_curves[current_monthly_revenue] * lvl
               * ( POWER ( DIVIDE ( b + 1000, sim_response_curves[current_monthly_spend] ), sim_response_curves[beta] + shift )
                 - POWER ( DIVIDE ( b, sim_response_curves[current_monthly_spend] ), sim_response_curves[beta] + shift ) ) ) / 1000

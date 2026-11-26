@@ -1,0 +1,46 @@
+table Scenario
+	lineageTag: 80482a51-7d91-58d4-80f6-17f75d3dd456
+
+	column Scenario
+		dataType: string
+		sortByColumn: Sort
+		lineageTag: bc7a124b-a1d9-52d7-b52e-f578ffacb938
+		summarizeBy: none
+		sourceColumn: [Scenario]
+
+		annotation SummarizationSetBy = User
+
+	column Level
+		dataType: double
+		formatString: 0.00
+		lineageTag: 319a00bc-69ca-5e6c-b45d-15db70a532b2
+		summarizeBy: none
+		sourceColumn: [Level]
+
+		annotation SummarizationSetBy = User
+
+	column 'Beta Shift'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 08586058-cc30-5191-9568-6d753cdc4a29
+		summarizeBy: none
+		sourceColumn: [Beta Shift]
+
+		annotation SummarizationSetBy = User
+
+	column Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 3be27985-84df-5e1a-9627-2983bfed5bec
+		summarizeBy: none
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = User
+
+	partition Scenario = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Scenario", STRING, "Level", DOUBLE, "Beta Shift", DOUBLE, "Sort", INTEGER,
+				    { { "Conservative", 0.85, -0.05, 1 }, { "Base", 1.00, 0.00, 2 }, { "Optimistic", 1.10, 0.03, 3 } }
+				)

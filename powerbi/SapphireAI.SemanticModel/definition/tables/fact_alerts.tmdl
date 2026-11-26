@@ -1,0 +1,159 @@
+table fact_alerts
+	lineageTag: 3f14f4fc-f1c0-536a-9a67-d65bacbfae59
+
+	column week_start
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ddc623ad-21b0-5ea8-b109-2ec8de20ad71
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_name
+		dataType: string
+		lineageTag: 2e16b96d-5d61-5cf5-8000-28fd16e4def6
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_name
+		dataType: string
+		lineageTag: 734496c7-12b7-53b4-8d63-a6b10159db96
+		summarizeBy: none
+		sourceColumn: channel_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 51177291-73c8-51a5-a484-a64f258724d7
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e6754f20-25bf-55ad-959e-5516d7fdbc8b
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+	column baseline
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0a653179-8dc3-5f62-8193-80cf727b8661
+		summarizeBy: sum
+		sourceColumn: baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column previous_week
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c6a2a096-57f5-5af4-a45c-c736f73c7ffb
+		summarizeBy: sum
+		sourceColumn: previous_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_vs_baseline
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4317ba8a-3efe-5edd-ba70-c88e52d95be6
+		summarizeBy: sum
+		sourceColumn: pct_vs_baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_wow
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1badad89-a07f-5492-bdfc-ef15019237d2
+		summarizeBy: sum
+		sourceColumn: pct_wow
+
+		annotation SummarizationSetBy = Automatic
+
+	column z_score
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9b88e25f-a9fe-545c-8aa5-332ccae297ab
+		summarizeBy: sum
+		sourceColumn: z_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column severity
+		dataType: string
+		lineageTag: daf72457-37dd-51f9-b0fb-ec2df9bd702b
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column likely_driver
+		dataType: string
+		lineageTag: 6a5ea194-e7df-5331-85de-f92b7e3165a3
+		summarizeBy: none
+		sourceColumn: likely_driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column alert_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bfee2ee7-2b9e-5f1e-ae7a-17abbb685fce
+		summarizeBy: none
+		sourceColumn: alert_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_latest_week
+		dataType: boolean
+		lineageTag: 71b8c0f3-342d-54ee-86e8-c3fb7cd2709e
+		summarizeBy: none
+		sourceColumn: is_latest_week
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_alerts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "fact_alerts.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // empty cells become null before typing
+				    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {
+				        {"week_start", type date},
+				        {"product_name", type text},
+				        {"channel_name", type text},
+				        {"metric", type text},
+				        {"value", type number},
+				        {"baseline", type number},
+				        {"previous_week", type number},
+				        {"pct_vs_baseline", type number},
+				        {"pct_wow", type number},
+				        {"z_score", type number},
+				        {"severity", type text},
+				        {"likely_driver", type text},
+				        {"alert_id", Int64.Type},
+				        {"is_latest_week", type logical}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

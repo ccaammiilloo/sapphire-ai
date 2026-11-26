@@ -1,0 +1,110 @@
+table dim_product
+	lineageTag: c202e103-2548-5720-b0a1-591a9bbafe0d
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1a7826fa-1b8b-5a99-be8c-a19b306520ef
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_code
+		dataType: string
+		lineageTag: 2b27edfd-224c-558b-b29c-7f414d00c60c
+		summarizeBy: none
+		sourceColumn: product_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: eb481dad-5fb7-5d3c-9961-af1b190f39c0
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: fb32d3d7-dc23-5c8c-a528-32920c3235c6
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_order_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fc316b78-913d-51d8-bfea-15cad5e09ac4
+		summarizeBy: sum
+		sourceColumn: avg_order_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column cogs_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6f86c219-5972-58c0-8890-df522deab390
+		summarizeBy: sum
+		sourceColumn: cogs_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_rate
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e3650c86-d437-512a-8f57-66a1599d9306
+		summarizeBy: sum
+		sourceColumn: return_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_cost_per_order
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ce049839-1581-59aa-a72a-f7ec18cafc04
+		summarizeBy: sum
+		sourceColumn: shipping_cost_per_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column planned_monthly_budget
+		dataType: int64
+		formatString: 0
+		lineageTag: d49e7d0f-cb51-54c0-93e6-e64c976d19a1
+		summarizeBy: none
+		sourceColumn: planned_monthly_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "dim_product.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // empty cells become null before typing
+				    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {
+				        {"product_key", Int64.Type},
+				        {"product_code", type text},
+				        {"product_name", type text},
+				        {"category", type text},
+				        {"avg_order_value", type number},
+				        {"cogs_pct", type number},
+				        {"return_rate", type number},
+				        {"shipping_cost_per_order", type number},
+				        {"planned_monthly_budget", Int64.Type}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

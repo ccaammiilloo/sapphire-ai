@@ -1,0 +1,150 @@
+table sim_scenarios
+	lineageTag: 597e3bf2-3e17-5f29-ba75-5189e7e69239
+
+	column product_name
+		dataType: string
+		lineageTag: 2feff4e7-3921-5ea3-af41-d9745e324f42
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario
+		dataType: string
+		lineageTag: 35aa2f7b-91ef-5343-8e80-dcff405c9b83
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column recommended_monthly_budget
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f20cbbc9-796d-59e6-9625-6d7d8d61314f
+		summarizeBy: sum
+		sourceColumn: recommended_monthly_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column horizon_months
+		dataType: int64
+		formatString: 0
+		lineageTag: e93a8faf-feae-547a-9d0f-768a07128fae
+		summarizeBy: none
+		sourceColumn: horizon_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_investment
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 81c79a68-a0af-5253-9f60-cfc19db76a41
+		summarizeBy: sum
+		sourceColumn: total_investment
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9f6ac7db-92d5-5187-8ae4-82acce871f85
+		summarizeBy: sum
+		sourceColumn: revenue_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_p10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 19a20962-5407-50f6-80f1-edcfe3ac2671
+		summarizeBy: sum
+		sourceColumn: profit_p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aa8877dc-7244-522a-a145-b1768999c33c
+		summarizeBy: sum
+		sourceColumn: profit_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_p90
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 15a69536-fe17-500a-bc74-c58a211b53d6
+		summarizeBy: sum
+		sourceColumn: profit_p90
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9761f618-c34d-5daf-8f52-e237084d7479
+		summarizeBy: sum
+		sourceColumn: roi_p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f0deb3a9-a548-5c56-962e-8fe3fbaa02d2
+		summarizeBy: sum
+		sourceColumn: roi_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p90
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7829b472-6fbc-5df5-bedd-c5c14b95d1fc
+		summarizeBy: sum
+		sourceColumn: roi_p90
+
+		annotation SummarizationSetBy = Automatic
+
+	column prob_profit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6829dffe-8586-5d6b-a116-936e93f6bbac
+		summarizeBy: sum
+		sourceColumn: prob_profit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sim_scenarios = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(DataFolder & "sim_scenarios.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // empty cells become null before typing
+				    NoBlanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(NoBlanks, {
+				        {"product_name", type text},
+				        {"scenario", type text},
+				        {"recommended_monthly_budget", type number},
+				        {"horizon_months", Int64.Type},
+				        {"total_investment", type number},
+				        {"revenue_p50", type number},
+				        {"profit_p10", type number},
+				        {"profit_p50", type number},
+				        {"profit_p90", type number},
+				        {"roi_p10", type number},
+				        {"roi_p50", type number},
+				        {"roi_p90", type number},
+				        {"prob_profit", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
