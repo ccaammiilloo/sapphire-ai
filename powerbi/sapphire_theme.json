@@ -1,0 +1,53 @@
+{
+  "name": "Sapphire Luxury Editorial",
+  "dataColors": ["#0F52BA", "#B8935A", "#6F4E37", "#0F2A5C", "#7A1F3D", "#2E7D4F", "#8C8C8C", "#D8C3A5"],
+  "good": "#2E7D4F",
+  "neutral": "#B8935A",
+  "bad": "#7A1F3D",
+  "maximum": "#0F2A5C",
+  "center": "#B8935A",
+  "minimum": "#F7F3EC",
+  "background": "#FFFFFF",
+  "foreground": "#1B1B1B",
+  "tableAccent": "#B8935A",
+  "textClasses": {
+    "callout": { "fontSize": 28, "fontFace": "Georgia", "color": "#0F2A5C" },
+    "title": { "fontSize": 13, "fontFace": "Georgia", "color": "#0F2A5C" },
+    "header": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0F2A5C" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#6B6B6B" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": false }],
+        "dropShadow": [{ "show": false }],
+        "title": [{ "show": true, "fontFamily": "Georgia", "fontSize": 13, "fontColor": { "solid": { "color": "#0F2A5C" } }, "alignment": "left" }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F7F3EC" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F7F3EC" } } }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "fontFamily": "Georgia", "fontSize": 24, "color": { "solid": { "color": "#0F2A5C" } } }],
+        "categoryLabels": [{ "fontFamily": "Segoe UI", "fontSize": 9, "color": { "solid": { "color": "#6B6B6B" } } }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [{ "fontFamily": "Segoe UI", "fontColor": { "solid": { "color": "#1B1B1B" } } }],
+        "header": [{ "fontFamily": "Georgia", "fontColor": { "solid": { "color": "#0F2A5C" } } }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [{ "fontFamily": "Segoe UI Semibold", "fontColor": { "solid": { "color": "#FFFFFF" } }, "backColor": { "solid": { "color": "#0F2A5C" } } }],
+        "values": [{ "fontFamily": "Segoe UI", "fontColor": { "solid": { "color": "#1B1B1B" } } }]
+      }
+    }
+  }
+}

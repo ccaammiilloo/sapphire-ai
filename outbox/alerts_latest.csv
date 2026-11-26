@@ -1,0 +1,7 @@
+week_start,product_name,channel_name,metric,value,baseline,previous_week,pct_vs_baseline,pct_wow,z_score,severity,likely_driver,alert_id
+2026-11-16,Luxury Replacement Lenses,Google Search,Revenue,3398.6,9179.6,9059.08,-0.6297660028759423,-0.6248404915289412,-3.0229484339958477,High,Delivery or budget drop (impressions and spend fell),10
+2026-11-16,Luxury Replacement Lenses,Google Search,Conversions,12.0,34.0,32.0,-0.6470588235294117,-0.625,-3.3166247903554003,High,Delivery or budget drop (impressions and spend fell),13
+2026-11-16,Sapphire Fine Jewelry,TikTok,ROAS,0.6525655214637247,2.6789722182638913,2.812793435707784,-0.7564119862778496,-0.7680009085702664,-2.0463496292436143,High,"Conversion issue on site, checkout or tracking (CTR held, conversion rate fell)",120
+2026-11-16,Sapphire Reserve Coffee,Meta Ads,Conversions,33.0,53.5,52.0,-0.383177570093458,-0.3653846153846154,-2.1608897344483915,High,Creative or audience fatigue (CTR fell),156
+2026-11-16,Sapphire Reserve Coffee,Meta Ads,ROAS,1.2491208856458604,2.2659928367194424,2.2354688006602412,-0.4487533828861274,-0.44122642853394556,-2.154331524335956,High,Creative or audience fatigue (CTR fell),163
+2026-11-16,Sapphire Reserve Coffee,Meta Ads,CTR,0.0056866601114388725,0.010518886733435207,0.011020695197910388,-0.45938574532195287,-0.4840016887031674,-10.750366753675532,High,Creative or audience fatigue (CTR fell),164

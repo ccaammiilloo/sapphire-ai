@@ -1,0 +1,178 @@
+// =====================================================================
+// Sapphire AI · DAX measures
+// Create a table called _Measures (Home > Enter data > one blank column, then
+// hide the column) and add each measure below with Modeling > New measure.
+// The comment above each block is the suggested Display Folder.
+// All data is SIMULATED, not real Sapphire Magazine results.
+// =====================================================================
+
+// ---------- Folder: 1 Base ----------
+Ad Spend = SUM ( fact_campaign_daily[ad_spend] )
+Impressions = SUM ( fact_campaign_daily[impressions] )
+Clicks = SUM ( fact_campaign_daily[clicks] )
+Conversions = SUM ( fact_campaign_daily[conversions] )
+Returns = SUM ( fact_campaign_daily[returns] )
+Gross Revenue = SUM ( fact_campaign_daily[gross_revenue] )
+Refunds = SUM ( fact_campaign_daily[refund_amount] )
+Net Revenue = SUM ( fact_campaign_daily[net_revenue] )
+COGS = SUM ( fact_campaign_daily[cogs] )
+Shipping Cost = SUM ( fact_campaign_daily[shipping_cost] )
+Gross Profit = SUM ( fact_campaign_daily[gross_profit] )
+Contribution Profit = SUM ( fact_campaign_daily[contribution_profit] )
+
+// ---------- Folder: 2 Efficiency ----------
+CTR = DIVIDE ( [Clicks], [Impressions] )
+CPC = DIVIDE ( [Ad Spend], [Clicks] )
+CPM = DIVIDE ( [Ad Spend], [Impressions] ) * 1000
+Conversion Rate = DIVIDE ( [Conversions], [Clicks] )
+CAC = DIVIDE ( [Ad Spend], [Conversions] )
+ROAS = DIVIDE ( [Net Revenue], [Ad Spend] )
+ROI = DIVIDE ( [Contribution Profit], [Ad Spend] )
+AOV = DIVIDE ( [Net Revenue], [Conversions] - [Returns] )
+Return Rate = DIVIDE ( [Returns], [Conversions] )
+Contribution Margin % = DIVIDE ( [Gross Profit], [Net Revenue] )
+Break Even ROAS = DIVIDE ( 1, [Contribution Margin %] )
+
+// ---------- Folder: 3 Time ----------
+Net Revenue LM = CALCULATE ( [Net Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+Net Revenue MoM % = DIVIDE ( [Net Revenue] - [Net Revenue LM], [Net Revenue LM] )
+Net Revenue PY = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+Net Revenue YoY % = DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+Net Revenue Rolling 3M =
+    CALCULATE ( [Net Revenue],
+        DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH ) )
+ROI Rolling 3M =
+    CALCULATE ( [ROI],
+        DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH ) )
+Last Data Date = CALCULATE ( MAX ( dim_date[date] ), dim_date[is_future] = FALSE () )
+
+// ---------- Folder: 4 Ranking ----------
+Product Rank by ROI =
+    IF ( HASONEVALUE ( dim_product[product_name] ),
+        RANKX ( ALL ( dim_product[product_name] ), [ROI], , DESC, DENSE ) )
+Best Product by ROI =
+    VAR t = ADDCOLUMNS ( VALUES ( dim_product[product_name] ), "@roi", [ROI] )
+    RETURN MAXX ( TOPN ( 1, t, [@roi], DESC ), dim_product[product_name] )
+Campaign Rank by ROI =
+    IF ( HASONEVALUE ( dim_campaign[campaign_name] ),
+        RANKX ( ALL ( dim_campaign[campaign_name] ), [ROI], , DESC, DENSE ) )
+ROAS vs Break Even = [ROAS] - [Break Even ROAS]
+
+// ---------- Folder: 5 Simulator (Monte Carlo tables from Python) ----------
+// Uses the disconnected table Scenario (see dashboard_spec.md) to pick a scenario.
+Selected Scenario = SELECTEDVALUE ( Scenario[Scenario], "Base" )
+Recommended Product = FIRSTNONBLANK ( sim_recommendation[recommended_product], 1 )
+Recommended Monthly Budget = MAX ( sim_recommendation[recommended_monthly_budget] )
+Recommended Total Investment = MAX ( sim_recommendation[total_investment] )
+MC ROI P10 =
+    VAR s = [Selected Scenario]
+    VAR p = [Recommended Product]
+    RETURN CALCULATE ( MAX ( sim_scenarios[roi_p10] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
+MC ROI P50 =
+    VAR s = [Selected Scenario]
+    VAR p = [Recommended Product]
+    RETURN CALCULATE ( MAX ( sim_scenarios[roi_p50] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
+MC ROI P90 =
+    VAR s = [Selected Scenario]
+    VAR p = [Recommended Product]
+    RETURN CALCULATE ( MAX ( sim_scenarios[roi_p90] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
+MC Profit P50 =
+    VAR s = [Selected Scenario]
+    VAR p = [Recommended Product]
+    RETURN CALCULATE ( MAX ( sim_scenarios[profit_p50] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
+MC Probability of Profit =
+    VAR s = [Selected Scenario]
+    VAR p = [Recommended Product]
+    RETURN CALCULATE ( MAX ( sim_scenarios[prob_profit] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p )
+Budget Curve Profit P50 = SUM ( sim_budget_curve[profit_p50] )
+Budget Curve Profit P10 = SUM ( sim_budget_curve[profit_p10] )
+Budget Curve Profit P90 = SUM ( sim_budget_curve[profit_p90] )
+
+// ---------- Folder: 6 What If (live, driven by slicers) ----------
+// What if parameters (Modeling > New parameter > Numeric range):
+//   Monthly Budget: 0 to 150000, increment 1000, default 56000  -> table 'Monthly Budget'
+//   Horizon Months: 3 to 12, increment 1, default 6             -> table 'Horizon Months'
+// Use a single select product slicer on the page; sim_response_curves relates to dim_product.
+// Response curve: revenue = current revenue x level x (budget / current spend) ^ (beta + shift)
+WhatIf Revenue =
+    VAR b = [Monthly Budget Value]
+    VAR m = [Horizon Months Value]
+    VAR lvl = SELECTEDVALUE ( Scenario[Level], 1 )
+    VAR shift = SELECTEDVALUE ( Scenario[Beta Shift], 0 )
+    RETURN
+        SUMX ( sim_response_curves,
+            sim_response_curves[current_monthly_revenue] * lvl
+                * POWER ( DIVIDE ( b, sim_response_curves[current_monthly_spend] ),
+                          sim_response_curves[beta] + shift ) ) * m
+WhatIf Investment = [Monthly Budget Value] * [Horizon Months Value] * DISTINCTCOUNT ( sim_response_curves[product_name] )
+WhatIf Profit =
+    VAR b = [Monthly Budget Value]
+    VAR m = [Horizon Months Value]
+    VAR lvl = SELECTEDVALUE ( Scenario[Level], 1 )
+    VAR shift = SELECTEDVALUE ( Scenario[Beta Shift], 0 )
+    RETURN
+        SUMX ( sim_response_curves,
+            sim_response_curves[contribution_margin] * sim_response_curves[current_monthly_revenue] * lvl
+                * POWER ( DIVIDE ( b, sim_response_curves[current_monthly_spend] ),
+                          sim_response_curves[beta] + shift ) * m )
+            - [WhatIf Investment]
+WhatIf ROI = DIVIDE ( [WhatIf Profit], [WhatIf Investment] )
+WhatIf Marginal ROAS =
+    // extra contribution from the next $1,000 per month, per $1 spent
+    VAR b = [Monthly Budget Value]
+    VAR shift = SELECTEDVALUE ( Scenario[Beta Shift], 0 )
+    VAR lvl = SELECTEDVALUE ( Scenario[Level], 1 )
+    RETURN
+        SUMX ( sim_response_curves,
+            sim_response_curves[contribution_margin] * sim_response_curves[current_monthly_revenue] * lvl
+              * ( POWER ( DIVIDE ( b + 1000, sim_response_curves[current_monthly_spend] ), sim_response_curves[beta] + shift )
+                - POWER ( DIVIDE ( b, sim_response_curves[current_monthly_spend] ), sim_response_curves[beta] + shift ) ) ) / 1000
+
+// ---------- Folder: 7 Forecast ----------
+Actual Value = SUM ( forecast_monthly[actual] )
+Fitted Value = SUM ( forecast_monthly[fitted] )
+Forecast Value = SUM ( forecast_monthly[forecast] )
+Forecast Lower 80 = SUM ( forecast_monthly[lower_80] )
+Forecast Upper 80 = SUM ( forecast_monthly[upper_80] )
+Forecast Lower 95 = SUM ( forecast_monthly[lower_95] )
+Forecast Upper 95 = SUM ( forecast_monthly[upper_95] )
+Actual or Forecast = COALESCE ( [Actual Value], [Forecast Value] )
+Next 6M Forecast = SUM ( forecast_accuracy[next_6m_forecast] )
+Last 6M Actual = SUM ( forecast_accuracy[last_6m_actual] )
+Forecast Growth % = DIVIDE ( [Next 6M Forecast] - [Last 6M Actual], [Last 6M Actual] )
+Forecast MAPE = AVERAGE ( forecast_accuracy[mape] )
+Forecast Trend per Month = AVERAGE ( forecast_accuracy[monthly_trend_pct] )
+
+// ---------- Folder: 8 Alerts ----------
+Alert Count = COUNTROWS ( fact_alerts )
+High Alerts = CALCULATE ( [Alert Count], fact_alerts[severity] = "High" )
+Latest Alert Week = CALCULATE ( MAX ( fact_alerts[week_start] ), ALL ( fact_alerts ) )
+Alerts Latest Week =
+    VAR w = [Latest Alert Week]
+    RETURN CALCULATE ( [Alert Count], fact_alerts[week_start] = w )
+High Alerts Latest Week =
+    VAR w = [Latest Alert Week]
+    RETURN CALCULATE ( [Alert Count], fact_alerts[week_start] = w, fact_alerts[severity] = "High" )
+Alerts Last 12 Weeks =
+    VAR w = [Latest Alert Week]
+    RETURN CALCULATE ( [Alert Count], fact_alerts[week_start] > w - 84 )
+Avg Drop vs Baseline = AVERAGE ( fact_alerts[pct_vs_baseline] )
+Alert Status =
+    SWITCH ( TRUE (),
+        [High Alerts Latest Week] > 0, "Action needed",
+        [Alerts Latest Week] > 0, "Watch",
+        "All clear" )
+Alert Status Color =
+    SWITCH ( [Alert Status], "Action needed", "#7A1F3D", "Watch", "#B8935A", "#2E7D4F" )
+Severity Color = IF ( SELECTEDVALUE ( fact_alerts[severity] ) = "High", "#7A1F3D", "#B8935A" )
+
+// ---------- Folder: 9 AI Insights ----------
+Recommendation Headline =
+    "Invest in " & [Recommended Product] & ": about "
+        & FORMAT ( [Recommended Monthly Budget], "$#,0" ) & " per month for "
+        & MAX ( sim_recommendation[horizon_months] ) & " months"
+Scenario Summary =
+    [Selected Scenario] & " scenario: median ROI " & FORMAT ( [MC ROI P50], "0%" )
+        & " (80% range " & FORMAT ( [MC ROI P10], "0%" ) & " to " & FORMAT ( [MC ROI P90], "0%" ) & ")"
+Insight Count = COUNTROWS ( ai_insights )
+Disclaimer = "All figures are SIMULATED from a seeded synthetic dataset. They are not real Sapphire Magazine results."

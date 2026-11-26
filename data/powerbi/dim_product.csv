@@ -1,0 +1,4 @@
+product_key,product_code,product_name,category,avg_order_value,cogs_pct,return_rate,shipping_cost_per_order,planned_monthly_budget
+1,COF,Sapphire Reserve Coffee,Coffee,58.0,0.38,0.015,6.0,20000
+2,JWL,Sapphire Fine Jewelry,Jewelry,210.0,0.45,0.09,9.0,30000
+3,LEN,Luxury Replacement Lenses,Eyewear Lenses,285.0,0.32,0.04,7.0,25000

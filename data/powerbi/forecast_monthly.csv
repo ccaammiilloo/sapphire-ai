@@ -1,0 +1,145 @@
+month_start,product_name,metric,actual,fitted,forecast,lower_80,upper_80,lower_95,upper_95,is_future
+2025-05-01,Luxury Replacement Lenses,Sales (net revenue),98654.31999999999,104422.41392636011,,,,,,false
+2025-06-01,Luxury Replacement Lenses,Sales (net revenue),115170.17999999998,108171.97013117354,,,,,,false
+2025-07-01,Luxury Replacement Lenses,Sales (net revenue),116290.18000000002,109097.33930341214,,,,,,false
+2025-08-01,Luxury Replacement Lenses,Sales (net revenue),108338.35,107431.68887014054,,,,,,false
+2025-09-01,Luxury Replacement Lenses,Sales (net revenue),101539.13000000003,104253.70918383547,,,,,,false
+2025-10-01,Luxury Replacement Lenses,Sales (net revenue),93561.96,101022.34932809294,,,,,,false
+2025-11-01,Luxury Replacement Lenses,Sales (net revenue),92506.53000000009,107298.15973255615,,,,,,false
+2025-12-01,Luxury Replacement Lenses,Sales (net revenue),124838.51000000001,107628.84842808773,,,,,,false
+2026-01-01,Luxury Replacement Lenses,Sales (net revenue),110968.73,102400.08197773462,,,,,,false
+2026-02-01,Luxury Replacement Lenses,Sales (net revenue),116242.61999999992,108053.66236086746,,,,,,false
+2026-03-01,Luxury Replacement Lenses,Sales (net revenue),103213.23999999999,115701.18585267819,,,,,,false
+2026-04-01,Luxury Replacement Lenses,Sales (net revenue),121278.80999999991,124070.71720089426,,,,,,false
+2026-05-01,Luxury Replacement Lenses,Sales (net revenue),121596.98000000004,131443.25806893958,,,,,,false
+2026-06-01,Luxury Replacement Lenses,Sales (net revenue),140954.50999999992,136163.0674024113,,,,,,false
+2026-07-01,Luxury Replacement Lenses,Sales (net revenue),142172.48999999996,137327.88953534322,,,,,,false
+2026-08-01,Luxury Replacement Lenses,Sales (net revenue),141560.49999999994,135231.227415393,,,,,,false
+2026-09-01,Luxury Replacement Lenses,Sales (net revenue),129069.66999999994,131230.89847893064,,,,,,false
+2026-10-01,Luxury Replacement Lenses,Sales (net revenue),125648.7900000001,127163.37646462934,,,,,,false
+2026-11-01,Luxury Replacement Lenses,Sales (net revenue),,,135063.1456383944,115404.64439326173,158070.35674903268,105009.92712234243,173717.41710176718,true
+2026-12-01,Luxury Replacement Lenses,Sales (net revenue),,,135479.40492519742,115473.54858907028,158951.2869670561,104916.35398018935,174945.73974950938,true
+2027-01-01,Luxury Replacement Lenses,Sales (net revenue),,,128897.61781576819,111390.33507185461,149156.5302129871,102048.03351118143,162811.5242099141,true
+2027-02-01,Luxury Replacement Lenses,Sales (net revenue),,,136014.14574661746,117338.41189914128,157662.33361913677,107386.426034377,172273.61526362607,true
+2027-03-01,Luxury Replacement Lenses,Sales (net revenue),,,145640.57905844666,125381.80199434735,169172.7023466765,114604.38002116844,185081.7417673021,true
+2027-04-01,Luxury Replacement Lenses,Sales (net revenue),,,156175.85043893292,134044.79726612996,181960.78294556058,122300.14227996534,199434.73331771872,true
+2025-05-01,Luxury Replacement Lenses,Engagement (clicks),30833.0,27093.326902570043,,,,,,false
+2025-06-01,Luxury Replacement Lenses,Engagement (clicks),25749.0,26643.8157865551,,,,,,false
+2025-07-01,Luxury Replacement Lenses,Engagement (clicks),23164.0,26013.166767720762,,,,,,false
+2025-08-01,Luxury Replacement Lenses,Engagement (clicks),25703.0,25356.385515099544,,,,,,false
+2025-09-01,Luxury Replacement Lenses,Engagement (clicks),24882.0,24825.7094672174,,,,,,false
+2025-10-01,Luxury Replacement Lenses,Engagement (clicks),25773.0,24532.65546031751,,,,,,false
+2025-11-01,Luxury Replacement Lenses,Engagement (clicks),22369.0,23209.128734241407,,,,,,false
+2025-12-01,Luxury Replacement Lenses,Engagement (clicks),24339.0,23457.97195724431,,,,,,false
+2026-01-01,Luxury Replacement Lenses,Engagement (clicks),24558.0,25237.449762969558,,,,,,false
+2026-02-01,Luxury Replacement Lenses,Engagement (clicks),24740.0,25734.578356772963,,,,,,false
+2026-03-01,Luxury Replacement Lenses,Engagement (clicks),24708.0,26125.73065013248,,,,,,false
+2026-04-01,Luxury Replacement Lenses,Engagement (clicks),26851.0,26277.936846276774,,,,,,false
+2026-05-01,Luxury Replacement Lenses,Engagement (clicks),27077.0,26125.018111408368,,,,,,false
+2026-06-01,Luxury Replacement Lenses,Engagement (clicks),26479.0,25691.572411313966,,,,,,false
+2026-07-01,Luxury Replacement Lenses,Engagement (clicks),23757.0,25083.462632170347,,,,,,false
+2026-08-01,Luxury Replacement Lenses,Engagement (clicks),23940.0,24450.154578801077,,,,,,false
+2026-09-01,Luxury Replacement Lenses,Engagement (clicks),24954.0,23938.444761395986,,,,,,false
+2026-10-01,Luxury Replacement Lenses,Engagement (clicks),24243.0,23655.864432098955,,,,,,false
+2026-11-01,Luxury Replacement Lenses,Engagement (clicks),,,22379.640223310726,19993.167269226484,25050.973154000156,18685.09317431376,26804.698903687524,true
+2026-12-01,Luxury Replacement Lenses,Engagement (clicks),,,22619.58985117416,20171.631375972738,25364.62398597982,18831.777590156278,27169.280360595803,true
+2027-01-01,Luxury Replacement Lenses,Engagement (clicks),,,24335.46956098604,21917.57331226038,27020.102559547562,20583.58069062296,28771.237019196913,true
+2027-02-01,Luxury Replacement Lenses,Engagement (clicks),,,24814.830902009868,22321.785223021976,27586.31653082354,20947.696187292408,29395.87376051857,true
+2027-03-01,Luxury Replacement Lenses,Engagement (clicks),,,25192.003509312224,22627.275050505097,28047.435645549936,21215.37524974077,29914.01440429172,true
+2027-04-01,Luxury Replacement Lenses,Engagement (clicks),,,25338.76989371516,22709.713929227415,28272.186154679963,21264.932670220685,30193.05396747267,true
+2025-05-01,Sapphire Fine Jewelry,Sales (net revenue),113009.51999999995,97341.56274755995,,,,,,false
+2025-06-01,Sapphire Fine Jewelry,Sales (net revenue),94333.11999999997,96645.15086594046,,,,,,false
+2025-07-01,Sapphire Fine Jewelry,Sales (net revenue),89138.22999999998,94446.41220426447,,,,,,false
+2025-08-01,Sapphire Fine Jewelry,Sales (net revenue),79096.18999999999,91452.7078013313,,,,,,false
+2025-09-01,Sapphire Fine Jewelry,Sales (net revenue),91112.66000000003,88545.34077814076,,,,,,false
+2025-10-01,Sapphire Fine Jewelry,Sales (net revenue),96290.00000000004,86508.04051471414,,,,,,false
+2025-11-01,Sapphire Fine Jewelry,Sales (net revenue),137445.5099999999,139550.62333330145,,,,,,false
+2025-12-01,Sapphire Fine Jewelry,Sales (net revenue),143210.24,141049.92155432046,,,,,,false
+2026-01-01,Sapphire Fine Jewelry,Sales (net revenue),79743.58999999997,89112.80799630395,,,,,,false
+2026-02-01,Sapphire Fine Jewelry,Sales (net revenue),102601.99000000008,92353.17847618223,,,,,,false
+2026-03-01,Sapphire Fine Jewelry,Sales (net revenue),81367.80000000003,95720.62475100158,,,,,,false
+2026-04-01,Sapphire Fine Jewelry,Sales (net revenue),101238.96,98319.03009191998,,,,,,false
+2026-05-01,Sapphire Fine Jewelry,Sales (net revenue),107044.47000000009,99411.18447667354,,,,,,false
+2026-06-01,Sapphire Fine Jewelry,Sales (net revenue),93169.77,98699.96587609527,,,,,,false
+2026-07-01,Sapphire Fine Jewelry,Sales (net revenue),98720.80000000008,96454.47886579629,,,,,,false
+2026-08-01,Sapphire Fine Jewelry,Sales (net revenue),93157.37000000001,93397.12399837511,,,,,,false
+2026-09-01,Sapphire Fine Jewelry,Sales (net revenue),92614.35999999997,90427.94216765669,,,,,,false
+2026-10-01,Sapphire Fine Jewelry,Sales (net revenue),90171.21000000005,88347.32596831443,,,,,,false
+2026-11-01,Sapphire Fine Jewelry,Sales (net revenue),,,142517.6704425712,119684.5325315065,169706.86151972445,107779.03798718729,188453.03101324697,true
+2026-12-01,Sapphire Fine Jewelry,Sales (net revenue),,,144048.84590173038,120637.78880387335,172003.0697790296,108458.13266906225,191318.70976365646,true
+2027-01-01,Sapphire Fine Jewelry,Sales (net revenue),,,91007.47455564185,77393.33082250743,107016.46171542125,70222.20990759374,117945.02673576715,true
+2027-02-01,Sapphire Fine Jewelry,Sales (net revenue),,,94316.73997583365,80054.66087827281,111119.66926192223,72553.82919242868,122607.55274646924,true
+2027-03-01,Sapphire Fine Jewelry,Sales (net revenue),,,97755.78300526916,82782.16981275144,115437.81870647792,74921.82623948168,127548.85446101721,true
+2027-04-01,Sapphire Fine Jewelry,Sales (net revenue),,,100409.43418365736,84743.8178045552,118970.97315505041,76542.55727989176,131718.28628896415,true
+2025-05-01,Sapphire Fine Jewelry,Engagement (clicks),31802.0,29448.423962968343,,,,,,false
+2025-06-01,Sapphire Fine Jewelry,Engagement (clicks),28948.0,29354.293319356868,,,,,,false
+2025-07-01,Sapphire Fine Jewelry,Engagement (clicks),26653.0,29079.229856963437,,,,,,false
+2025-08-01,Sapphire Fine Jewelry,Engagement (clicks),28735.0,28711.16136110011,,,,,,false
+2025-09-01,Sapphire Fine Jewelry,Engagement (clicks),27844.0,28360.694385843093,,,,,,false
+2025-10-01,Sapphire Fine Jewelry,Engagement (clicks),28457.0,28130.000081198737,,,,,,false
+2025-11-01,Sapphire Fine Jewelry,Engagement (clicks),36229.0,33603.52601077743,,,,,,false
+2025-12-01,Sapphire Fine Jewelry,Engagement (clicks),31354.0,33803.71648009467,,,,,,false
+2026-01-01,Sapphire Fine Jewelry,Engagement (clicks),29360.0,28600.699269279517,,,,,,false
+2026-02-01,Sapphire Fine Jewelry,Engagement (clicks),31374.0,29046.777953234658,,,,,,false
+2026-03-01,Sapphire Fine Jewelry,Engagement (clicks),26842.0,29486.351459270612,,,,,,false
+2026-04-01,Sapphire Fine Jewelry,Engagement (clicks),28380.0,29809.6815929255,,,,,,false
+2026-05-01,Sapphire Fine Jewelry,Engagement (clicks),29408.0,29936.229149513623,,,,,,false
+2026-06-01,Sapphire Fine Jewelry,Engagement (clicks),32674.0,29840.539257223078,,,,,,false
+2026-07-01,Sapphire Fine Jewelry,Engagement (clicks),30493.0,29560.91944289199,,,,,,false
+2026-08-01,Sapphire Fine Jewelry,Engagement (clicks),28707.0,29186.753991839756,,,,,,false
+2026-09-01,Sapphire Fine Jewelry,Engagement (clicks),28906.0,28830.481625827088,,,,,,false
+2026-10-01,Sapphire Fine Jewelry,Engagement (clicks),28030.0,28595.96593235544,,,,,,false
+2026-11-01,Sapphire Fine Jewelry,Engagement (clicks),,,34160.15934011551,30414.42848223639,38367.20084428419,28366.907303282558,41136.54243890902,true
+2026-12-01,Sapphire Fine Jewelry,Engagement (clicks),,,34363.665910469295,30539.63900902905,38666.51909203077,28452.403317379187,41503.05060820856,true
+2027-01-01,Sapphire Fine Jewelry,Engagement (clicks),,,29074.462125312904,26103.65955971979,32383.36547955381,24468.758909611246,34547.087206135904,true
+2027-02-01,Sapphire Fine Jewelry,Engagement (clicks),,,29527.92998214583,26477.167832597075,32930.20819081254,24799.979721760894,35157.2323369867,true
+2027-03-01,Sapphire Fine Jewelry,Engagement (clicks),,,29974.78490454491,26836.57620726657,33479.96864929621,25113.449073440628,35777.15380496867,true
+2027-04-01,Sapphire Fine Jewelry,Engagement (clicks),,,30303.47091450617,27070.214755426874,33922.905960035874,25298.09761122064,36299.18595376995,true
+2025-05-01,Sapphire Reserve Coffee,Sales (net revenue),49993.63000000002,46800.56462498809,,,,,,false
+2025-06-01,Sapphire Reserve Coffee,Sales (net revenue),40967.31,45063.67068352659,,,,,,false
+2025-07-01,Sapphire Reserve Coffee,Sales (net revenue),39790.239999999954,44442.590197830614,,,,,,false
+2025-08-01,Sapphire Reserve Coffee,Sales (net revenue),52842.82000000001,45071.39148657726,,,,,,false
+2025-09-01,Sapphire Reserve Coffee,Sales (net revenue),49549.11000000006,46839.57561364806,,,,,,false
+2025-10-01,Sapphire Reserve Coffee,Sales (net revenue),46503.79999999998,49382.58854240209,,,,,,false
+2025-11-01,Sapphire Reserve Coffee,Sales (net revenue),56439.539999999986,60704.206468678865,,,,,,false
+2025-12-01,Sapphire Reserve Coffee,Sales (net revenue),67943.54000000002,63170.286980845936,,,,,,false
+2026-01-01,Sapphire Reserve Coffee,Sales (net revenue),56358.699999999975,55072.98383122899,,,,,,false
+2026-02-01,Sapphire Reserve Coffee,Sales (net revenue),50272.81,54413.48459827246,,,,,,false
+2026-03-01,Sapphire Reserve Coffee,Sales (net revenue),51627.549999999974,52464.324894846,,,,,,false
+2026-04-01,Sapphire Reserve Coffee,Sales (net revenue),51313.169999999984,49862.34790696193,,,,,,false
+2026-05-01,Sapphire Reserve Coffee,Sales (net revenue),56612.62000000005,47366.173888928664,,,,,,false
+2026-06-01,Sapphire Reserve Coffee,Sales (net revenue),38369.49999999998,45608.28867713432,,,,,,false
+2026-07-01,Sapphire Reserve Coffee,Sales (net revenue),45467.06,44979.70210942465,,,,,,false
+2026-08-01,Sapphire Reserve Coffee,Sales (net revenue),44946.95999999998,45616.10279012186,,,,,,false
+2026-09-01,Sapphire Reserve Coffee,Sales (net revenue),50328.85999999996,47405.65634575921,,,,,,false
+2026-10-01,Sapphire Reserve Coffee,Sales (net revenue),48345.680000000044,49979.402913783306,,,,,,false
+2026-11-01,Sapphire Reserve Coffee,Sales (net revenue),,,61437.848505136564,50819.718468388506,74274.50097520786,45350.7250911896,83231.50779508517,true
+2026-12-01,Sapphire Reserve Coffee,Sales (net revenue),,,63933.73288814327,52726.257229122886,77523.4658369558,46967.690853347274,87028.383272565,true
+2027-01-01,Sapphire Reserve Coffee,Sales (net revenue),,,55738.56960134512,46739.30693508509,66470.56503253088,42052.592982224305,73878.63436904446,true
+2027-02-01,Sapphire Reserve Coffee,Sales (net revenue),,,55071.09997575111,46083.95450825105,65810.88981841097,41411.39983341201,73236.5016575024,true
+2027-03-01,Sapphire Reserve Coffee,Sales (net revenue),,,53098.38365940787,44321.74100597471,63612.98728905083,39767.89656876092,70897.34661642727,true
+2027-04-01,Sapphire Reserve Coffee,Sales (net revenue),,,50464.960420806514,41969.904365291615,60679.486141018104,37575.19098423107,67776.42810497835,true
+2025-05-01,Sapphire Reserve Coffee,Engagement (clicks),20483.0,19068.21109717872,,,,,,false
+2025-06-01,Sapphire Reserve Coffee,Engagement (clicks),16139.0,18637.96967047641,,,,,,false
+2025-07-01,Sapphire Reserve Coffee,Engagement (clicks),16537.0,18408.31752400082,,,,,,false
+2025-08-01,Sapphire Reserve Coffee,Engagement (clicks),22388.0,18431.225138926504,,,,,,false
+2025-09-01,Sapphire Reserve Coffee,Engagement (clicks),19916.0,18699.465460249332,,,,,,false
+2025-10-01,Sapphire Reserve Coffee,Engagement (clicks),17404.0,19147.526253606546,,,,,,false
+2025-11-01,Sapphire Reserve Coffee,Engagement (clicks),21636.0,21797.12863847318,,,,,,false
+2025-12-01,Sapphire Reserve Coffee,Engagement (clicks),22449.0,22283.052600911007,,,,,,false
+2026-01-01,Sapphire Reserve Coffee,Engagement (clicks),21457.0,20334.249079031797,,,,,,false
+2026-02-01,Sapphire Reserve Coffee,Engagement (clicks),18726.0,20293.272141013727,,,,,,false
+2026-03-01,Sapphire Reserve Coffee,Engagement (clicks),19622.0,19986.70209186113,,,,,,false
+2026-04-01,Sapphire Reserve Coffee,Engagement (clicks),21184.0,19503.910945106578,,,,,,false
+2026-05-01,Sapphire Reserve Coffee,Engagement (clicks),21636.0,18979.913873204576,,,,,,false
+2026-06-01,Sapphire Reserve Coffee,Engagement (clicks),15418.0,18551.664721678102,,,,,,false
+2026-07-01,Sapphire Reserve Coffee,Engagement (clicks),19335.0,18323.076002018493,,,,,,false
+2026-08-01,Sapphire Reserve Coffee,Engagement (clicks),17841.0,18345.877540983747,,,,,,false
+2026-09-01,Sapphire Reserve Coffee,Engagement (clicks),20121.0,18612.875749157596,,,,,,false
+2026-10-01,Sapphire Reserve Coffee,Engagement (clicks),17775.0,19058.861753011857,,,,,,false
+2026-11-01,Sapphire Reserve Coffee,Engagement (clicks),,,21696.194893845757,17631.21221206845,26698.38393468661,15567.361826502034,30237.93486127957,true
+2026-12-01,Sapphire Reserve Coffee,Engagement (clicks),,,22179.86873765799,17965.396928431095,27383.006297022548,15831.319439271996,31074.26257848035,true
+2027-01-01,Sapphire Reserve Coffee,Engagement (clicks),,,20240.0893418584,16695.336614870088,24537.463725142006,14873.6985164563,27542.65968973082,true
+2027-02-01,Sapphire Reserve Coffee,Engagement (clicks),,,20199.302151575735,16623.962250017583,24543.595640697546,14789.977855461795,27587.046539084396,true
+2027-03-01,Sapphire Reserve Coffee,Engagement (clicks),,,19894.151705140725,16327.934902546673,24239.2730268311,14502.69622588071,27289.909814208986,true
+2027-04-01,Sapphire Reserve Coffee,Engagement (clicks),,,19413.5961702011,15869.96857834418,23748.48534822809,14062.158207476985,26801.555685758965,true

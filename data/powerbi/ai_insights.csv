@@ -1,0 +1,14 @@
+insight_id,category,headline,detail
+1,Which product,Luxury Replacement Lenses has the strongest economics,"Over the full period it returned 4.19x ROAS and 175% ROI on ad spend (contribution after COGS, returns and shipping), with CAC of $66. Next best: Sapphire Fine Jewelry at 53% ROI and Sapphire Reserve Coffee at 23%."
+2,How much,"Invest about $56,000 per month in Luxury Replacement Lenses","That is $336,000 over 6 months. It is the most profitable level inside two guardrails: no more than 2x current spend in one step, and at least an 80% chance of profit in the conservative case."
+3,Expected return,Conservative scenario: median ROI 101%,"80% range 80% to 124%; median contribution profit $339,232 over 6 months; chance of profit 100%."
+4,Expected return,Base scenario: median ROI 145%,"80% range 119% to 173%; median contribution profit $487,162 over 6 months; chance of profit 100%."
+5,Expected return,Optimistic scenario: median ROI 175%,"80% range 146% to 207%; median contribution profit $587,561 over 6 months; chance of profit 100%."
+6,Channels,Best paid channel for Luxury Replacement Lenses: Google Search,Google Search returned 4.16x ROAS; the weakest paid channel was TikTok at 3.16x. Email is the most efficient channel for every product but has limited scale.
+7,Risk,Coffee is a thin margin play on paid media,"Coffee ROI is 23%. Paid social for coffee barely breaks even, so keep it to email and search, or treat it as a subscription and measure lifetime value."
+8,Forecast,Sapphire Reserve Coffee: next 6 months sales +20% vs last 6,"Forecast $339,745 vs $284,071 actual; underlying trend +0.1% per month; holdout error (MAPE) 3%."
+9,Forecast,Sapphire Fine Jewelry: next 6 months sales +17% vs last 6,"Forecast $670,056 vs $574,878 actual; underlying trend +0.2% per month; holdout error (MAPE) 5%."
+10,Forecast,Luxury Replacement Lenses: next 6 months sales +5% vs last 6,"Forecast $837,271 vs $801,003 actual; underlying trend +1.9% per month; holdout error (MAPE) 2%."
+11,Alert,"High: Sapphire Fine Jewelry on TikTok, ROAS -76%","Week of Nov 16, 2026. Conversion issue on site, checkout or tracking (CTR held, conversion rate fell)."
+12,Alert,"High: Luxury Replacement Lenses on Google Search, Conversions -65%","Week of Nov 16, 2026. Delivery or budget drop (impressions and spend fell)."
+13,Alert,"High: Sapphire Reserve Coffee on Meta Ads, CTR -46%","Week of Nov 16, 2026. Creative or audience fatigue (CTR fell)."

@@ -1,0 +1,6 @@
+channel_key,channel_name,channel_type,base_cpm,base_ctr,cvr_multiplier,budget_share
+1,Meta Ads,Paid Social,11.0,0.011,1.0,0.3
+2,Google Search,Paid Search,38.0,0.03,1.5,0.3
+3,TikTok,Paid Social,7.0,0.009,0.7,0.15
+4,Instagram,Paid Social,9.0,0.0095,0.9,0.2
+5,Email,Owned,12.0,0.02,1.6,0.05

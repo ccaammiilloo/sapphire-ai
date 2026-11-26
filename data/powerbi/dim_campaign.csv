@@ -1,0 +1,31 @@
+campaign_key,campaign_id,campaign_name,product_key,channel_key,campaign_type,objective,base_daily_budget,start_date
+1,SAP-COF-META-PROS,COF | Meta Ads | Prospecting,1,1,Prospecting,Conversions,128.29,2025-05-01
+2,SAP-COF-META-RETA,COF | Meta Ads | Retargeting,1,1,Retargeting,Conversions,69.08,2025-05-01
+3,SAP-COF-GOOGLE-PROS,COF | Google Search | Prospecting,1,2,Prospecting,Conversions,128.29,2025-05-01
+4,SAP-COF-GOOGLE-RETA,COF | Google Search | Retargeting,1,2,Retargeting,Conversions,69.08,2025-05-01
+5,SAP-COF-TIKTOK-PROS,COF | TikTok | Prospecting,1,3,Prospecting,Conversions,64.14,2025-05-01
+6,SAP-COF-TIKTOK-RETA,COF | TikTok | Retargeting,1,3,Retargeting,Conversions,34.54,2025-05-01
+7,SAP-COF-INSTAG-PROS,COF | Instagram | Prospecting,1,4,Prospecting,Conversions,85.53,2025-05-01
+8,SAP-COF-INSTAG-RETA,COF | Instagram | Retargeting,1,4,Retargeting,Conversions,46.05,2025-05-01
+9,SAP-COF-EMAIL-NEWS,COF | Email | Newsletter,1,5,Newsletter,Engagement,19.74,2025-05-01
+10,SAP-COF-EMAIL-ABAN,COF | Email | Abandoned Cart,1,5,Abandoned Cart,Conversions,13.16,2025-05-01
+11,SAP-JWL-META-PROS,JWL | Meta Ads | Prospecting,2,1,Prospecting,Conversions,192.43,2025-05-01
+12,SAP-JWL-META-RETA,JWL | Meta Ads | Retargeting,2,1,Retargeting,Conversions,103.62,2025-05-01
+13,SAP-JWL-GOOGLE-PROS,JWL | Google Search | Prospecting,2,2,Prospecting,Conversions,192.43,2025-05-01
+14,SAP-JWL-GOOGLE-RETA,JWL | Google Search | Retargeting,2,2,Retargeting,Conversions,103.62,2025-05-01
+15,SAP-JWL-TIKTOK-PROS,JWL | TikTok | Prospecting,2,3,Prospecting,Conversions,96.22,2025-05-01
+16,SAP-JWL-TIKTOK-RETA,JWL | TikTok | Retargeting,2,3,Retargeting,Conversions,51.81,2025-05-01
+17,SAP-JWL-INSTAG-PROS,JWL | Instagram | Prospecting,2,4,Prospecting,Conversions,128.29,2025-05-01
+18,SAP-JWL-INSTAG-RETA,JWL | Instagram | Retargeting,2,4,Retargeting,Conversions,69.08,2025-05-01
+19,SAP-JWL-EMAIL-NEWS,JWL | Email | Newsletter,2,5,Newsletter,Engagement,29.61,2025-05-01
+20,SAP-JWL-EMAIL-ABAN,JWL | Email | Abandoned Cart,2,5,Abandoned Cart,Conversions,19.74,2025-05-01
+21,SAP-LEN-META-PROS,LEN | Meta Ads | Prospecting,3,1,Prospecting,Conversions,160.36,2025-05-01
+22,SAP-LEN-META-RETA,LEN | Meta Ads | Retargeting,3,1,Retargeting,Conversions,86.35,2025-05-01
+23,SAP-LEN-GOOGLE-PROS,LEN | Google Search | Prospecting,3,2,Prospecting,Conversions,160.36,2025-05-01
+24,SAP-LEN-GOOGLE-RETA,LEN | Google Search | Retargeting,3,2,Retargeting,Conversions,86.35,2025-05-01
+25,SAP-LEN-TIKTOK-PROS,LEN | TikTok | Prospecting,3,3,Prospecting,Conversions,80.18,2025-05-01
+26,SAP-LEN-TIKTOK-RETA,LEN | TikTok | Retargeting,3,3,Retargeting,Conversions,43.17,2025-05-01
+27,SAP-LEN-INSTAG-PROS,LEN | Instagram | Prospecting,3,4,Prospecting,Conversions,106.91,2025-05-01
+28,SAP-LEN-INSTAG-RETA,LEN | Instagram | Retargeting,3,4,Retargeting,Conversions,57.57,2025-05-01
+29,SAP-LEN-EMAIL-NEWS,LEN | Email | Newsletter,3,5,Newsletter,Engagement,24.67,2025-05-01
+30,SAP-LEN-EMAIL-ABAN,LEN | Email | Abandoned Cart,3,5,Abandoned Cart,Conversions,16.45,2025-05-01

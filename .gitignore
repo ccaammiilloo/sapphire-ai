@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Rebuildable local database (run python src/run_pipeline.py)
+data/*.duckdb
+data/*.duckdb.wal
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Power BI local cache
+*.pbix.bak
+.pbi/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# OS
+.DS_Store
+Thumbs.db
