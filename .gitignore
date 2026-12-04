@@ -5,7 +5,7 @@ __pycache__/
 .pytest_cache/
 
 # Rebuildable local database (run python src/run_pipeline.py)
-data/*.duckdb
+data/*.duckdb.tmp
 data/*.duckdb.wal
 
 # Secrets
