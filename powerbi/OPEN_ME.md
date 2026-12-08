@@ -1,11 +1,11 @@
-# Sapphire AI en Power BI: cómo abrirlo
+# Sapphire AI in Power BI: how to open it
 
-Datos simulados con fines de demostración. No son resultados reales de Sapphire Magazine.
+Simulated data for demonstration purposes. These are not real Sapphire Magazine results.
 
-1. Descomprime el zip en `C:\` para que quede `C:\SapphireAI\` (con `SapphireAI.pbip` y la carpeta `data\powerbi\` adentro).
-2. Abre `SapphireAI.pbip` con Power BI Desktop actualizado (Microsoft Store o versión reciente). Si Desktop pide activar la vista previa "Power BI Project (.pbip)", actívala en Archivo > Opciones > Características en versión preliminar y vuelve a abrir.
-3. Si lo descomprimiste en otra carpeta: Inicio > Transformar datos > Editar parámetros, y pon en `DataFolder` la ruta de tu carpeta `data\powerbi\` terminada en `\` (ejemplo `D:\Proyectos\SapphireAI\data\powerbi\`).
-4. Inicio > Actualizar. Se cargan las 14 tablas y se llenan las 7 páginas: Executive Overview, Product Comparison, Campaign Performance, Investment Simulator, Forecast, Alerts y AI Insights.
-5. Archivo > Guardar (sigue como .pbip) o Archivo > Guardar como > .pbix si quieres un solo archivo para compartir.
+1. Unzip the file to `C:\` so you have `C:\SapphireAI\` (with `SapphireAI.pbip` and the `data\powerbi\` folder inside).
+2. Open `SapphireAI.pbip` with an updated Power BI Desktop (Microsoft Store or a recent version). If Desktop asks you to enable the preview feature "Power BI Project (.pbip)", turn it on under File > Options > Preview features and open the file again.
+3. If you unzipped it to a different folder: Home > Transform data > Edit parameters, and set `DataFolder` to the path of your `data\powerbi\` folder, ending in `\` (for example `D:\Projects\SapphireAI\data\powerbi\`).
+4. Home > Refresh. The 14 tables load and the 7 pages fill in: Executive Overview, Product Comparison, Campaign Performance, Investment Simulator, Forecast, Alerts, and AI Insights.
+5. File > Save (it stays as a .pbip) or File > Save As > .pbix if you want a single file to share.
 
-Si alguna página no abre bien, `BUILD_GUIDE.md` explica cómo armarla a mano con `measures.dax`, `power_query\` y `dashboard_spec.md`.
+If a page does not open correctly, `BUILD_GUIDE.md` explains how to build it by hand with `measures.dax`, `power_query\`, and `dashboard_spec.md`.
