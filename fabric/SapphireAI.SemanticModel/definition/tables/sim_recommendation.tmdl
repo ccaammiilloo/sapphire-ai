@@ -1,0 +1,179 @@
+table sim_recommendation
+	lineageTag: acf30aa3-6066-5eef-afe9-7bfa4aaabdcf
+
+	column recommended_product
+		dataType: string
+		lineageTag: 6026c98f-2d5b-53d3-81fd-12d4ba8e0a1a
+		summarizeBy: none
+		sourceColumn: recommended_product
+
+		annotation SummarizationSetBy = Automatic
+
+	column recommended_monthly_budget
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a2b88bfb-6803-550f-9184-565bdfc11f79
+		summarizeBy: sum
+		sourceColumn: recommended_monthly_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column horizon_months
+		dataType: int64
+		formatString: 0
+		lineageTag: ca104642-4491-5d2f-8c7d-c5111041454b
+		summarizeBy: none
+		sourceColumn: horizon_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_investment
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 32f37dd2-4f1d-5922-93c8-b2d566b4fba1
+		summarizeBy: sum
+		sourceColumn: total_investment
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p50_conservative
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b0941518-dd7a-5a66-a455-47f16b0f691c
+		summarizeBy: sum
+		sourceColumn: roi_p50_conservative
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p50_base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3c120b5c-25ae-5113-ae88-4412ddad4b7a
+		summarizeBy: sum
+		sourceColumn: roi_p50_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p50_optimistic
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 489072ec-9eee-599d-8091-8767e05437a2
+		summarizeBy: sum
+		sourceColumn: roi_p50_optimistic
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p10_conservative
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6be7eb4f-387d-5ff1-ac23-61d4e26542b6
+		summarizeBy: sum
+		sourceColumn: roi_p10_conservative
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p10_base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0db6f393-2699-5354-ae38-23710e90e16b
+		summarizeBy: sum
+		sourceColumn: roi_p10_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p10_optimistic
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dcdc5aa6-396a-5836-92c4-856ea5fb4b69
+		summarizeBy: sum
+		sourceColumn: roi_p10_optimistic
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p90_conservative
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8df73d96-6b1b-5443-bc45-137ff0715e82
+		summarizeBy: sum
+		sourceColumn: roi_p90_conservative
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p90_base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9fb58578-83de-50d5-b6b8-c35788f68a95
+		summarizeBy: sum
+		sourceColumn: roi_p90_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p90_optimistic
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e22ab2a3-503f-55fc-8e9b-303bd7d530a7
+		summarizeBy: sum
+		sourceColumn: roi_p90_optimistic
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_profit_base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9aec3a6b-83da-551e-96ee-e4d60e82b548
+		summarizeBy: sum
+		sourceColumn: expected_profit_base
+
+		annotation SummarizationSetBy = Automatic
+
+	column runner_up
+		dataType: string
+		lineageTag: c87611ad-a375-5abd-b920-e5c53fcc9ac5
+		summarizeBy: none
+		sourceColumn: runner_up
+
+		annotation SummarizationSetBy = Automatic
+
+	column runner_up_profit_base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ad12e172-9c83-5b0e-a8b6-ba5d350a4b03
+		summarizeBy: sum
+		sourceColumn: runner_up_profit_base
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sim_recommendation = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        Json.Document(Binary.Decompress(Binary.FromText(
+				            "PY9NasNQDISvYrwuRnqj3wt0UbJqlyGLUB40kBrjNLS5fVUbuhBIw2j06XgcD/ef+/oYXvtyPb/3zz5/DYc+3/ptfBrViGii6qwK+B95IkrjlHBxo8CmiWSENZizNkLbRJewBDdlsJv8OWkKIstUAQLEuTs5AQ9UCCtFyp6p0YRdLAUK2Q+V0lCLQemNNfZDKDr3iEhP35DaRM7SzNgQLNgyi5mt7K4Kw87+dl6Wj8vah+fL3IeX/t2v66P0+hFaYF4Z1GpvPJ1+AQ==",
+				            BinaryEncoding.Base64), Compression.Deflate)),
+				        let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"recommended_product" = _t, #"recommended_monthly_budget" = _t, #"horizon_months" = _t, #"total_investment" = _t, #"roi_p50_conservative" = _t, #"roi_p50_base" = _t, #"roi_p50_optimistic" = _t, #"roi_p10_conservative" = _t, #"roi_p10_base" = _t, #"roi_p10_optimistic" = _t, #"roi_p90_conservative" = _t, #"roi_p90_base" = _t, #"roi_p90_optimistic" = _t, #"expected_profit_base" = _t, #"runner_up" = _t, #"runner_up_profit_base" = _t]
+				    ),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"recommended_product", type text},
+				        {"recommended_monthly_budget", type number},
+				        {"horizon_months", Int64.Type},
+				        {"total_investment", type number},
+				        {"roi_p50_conservative", type number},
+				        {"roi_p50_base", type number},
+				        {"roi_p50_optimistic", type number},
+				        {"roi_p10_conservative", type number},
+				        {"roi_p10_base", type number},
+				        {"roi_p10_optimistic", type number},
+				        {"roi_p90_conservative", type number},
+				        {"roi_p90_base", type number},
+				        {"roi_p90_optimistic", type number},
+				        {"expected_profit_base", type number},
+				        {"runner_up", type text},
+				        {"runner_up_profit_base", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

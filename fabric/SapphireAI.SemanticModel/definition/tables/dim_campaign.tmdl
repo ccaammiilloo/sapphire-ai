@@ -1,0 +1,112 @@
+table dim_campaign
+	lineageTag: ebef2285-e3b4-562f-b4da-139492afbc2a
+
+	column campaign_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ec292edd-4d5d-5ece-993d-7f934e65fcfb
+		summarizeBy: none
+		sourceColumn: campaign_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: 0fcdd0e3-e0d1-50f1-9d74-8089423476f6
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_name
+		dataType: string
+		lineageTag: d77b717b-5103-53e3-ab4f-320a46a508d5
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 379eeae7-e9c0-5ef5-8cb6-63eab4c37c9c
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3be0cba8-edc9-5ab7-ba08-a0374a6d979d
+		summarizeBy: none
+		sourceColumn: channel_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_type
+		dataType: string
+		lineageTag: d1d10922-c209-5bc4-88f2-214702594934
+		summarizeBy: none
+		sourceColumn: campaign_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column objective
+		dataType: string
+		lineageTag: 28b9abb1-a14c-5bce-b64b-9717409ef10f
+		summarizeBy: none
+		sourceColumn: objective
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_daily_budget
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 93935126-8372-5888-85ab-abc63d06bc3e
+		summarizeBy: sum
+		sourceColumn: base_daily_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4c71f5bf-881f-5686-a57f-c11ccc0370cc
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_campaign = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        Json.Document(Binary.Decompress(Binary.FromText(
+				            "nZVdj6IwFED/ivF5bOhtKfDIGta441eUZB7MPLAjcc0obJDsvuyP3xqY3V5uq80kfkBLPDlUTvf7MR8/jXfpZjJdf50sszydbLbrnR7T56M/o2XZFqP0cNWHm6a+/izf2lN11NO8f+PRaV39Kpvrqa6ut3mIGST6AAIIJ4F+8fHr034MQ+RWf9iQW33YHMsBEo9ipEpYEFOiMIiz9Xq2yLDmrK6P53K0K4vm7YfVFT7pKikZ2Q7JVBk+pxwa4Hz+nK+fsXJ+es/rd6ureOCqJOOSEhUlItV/ROooHjgKyUILMTKI89UuT2fYcV5d2+LYFBerpnygGYcsFBQaUyjSNKHUVD4wlYoFIYUmBjRbpvPFZJW9/BfNLsXprL9X5e/ruWzbsulxt59Cg1l1LI7lpaza2xUJiyy3lQeEln5JV4SWfi+qQ12Vh9G0aFqDSCYGz4pgXFmwHyn69rJAKdLn91IEPilKgEnLYnIYMvu1JEy8aODRIh4IpsDCFAYT16ij3q8R+NTIpSspGgnfzxF45MhpHRpoHKQO7QgSeAQpUQxsSEWRyNZRJPAoUshZzC3IyEDiJHVId5LAI0muXYbHFItM3VECjyg5thieGFRUpQ5qrRI8rBIkTFluLQSE1lcJ00h8wLNK9hjCR5UW2QpVSZ/fq5LwqZIKmLCUEGDI7BeTMPGqCY8qxYoJywYDwkDiKHXQ+1ESPlFy2UqKRr73oyQ8ouSSDg0yblJHdjRJeDQpDhi3PDOgKBLJOpokPJok9b4aWZCRgcRN6pDuJgmfJgWKJbbnNaZYZOpukvBoUhix0CabGFTUpA5qbZJ43CTJlIUmAkLrm4RpJD3Cs0mKyeH/9vUv",
+				            BinaryEncoding.Base64), Compression.Deflate)),
+				        let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"campaign_key" = _t, #"campaign_id" = _t, #"campaign_name" = _t, #"product_key" = _t, #"channel_key" = _t, #"campaign_type" = _t, #"objective" = _t, #"base_daily_budget" = _t, #"start_date" = _t]
+				    ),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"campaign_key", Int64.Type},
+				        {"campaign_id", type text},
+				        {"campaign_name", type text},
+				        {"product_key", Int64.Type},
+				        {"channel_key", Int64.Type},
+				        {"campaign_type", type text},
+				        {"objective", type text},
+				        {"base_daily_budget", type number},
+				        {"start_date", type date}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

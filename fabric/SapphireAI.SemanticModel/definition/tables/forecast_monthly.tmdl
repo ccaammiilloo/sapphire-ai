@@ -1,0 +1,130 @@
+table forecast_monthly
+	lineageTag: 2d778fb7-3d5e-5440-b775-571a4d880802
+
+	column month_start
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 21744ec4-d3c4-5cbc-8c7d-c06117f57266
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_name
+		dataType: string
+		lineageTag: 28e39a8d-be49-5835-965b-9aa72cd8db62
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 84ee906b-f777-5a51-87e4-dd2963f68f10
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5041cf16-0a13-5c7d-abe7-36f27ee447ed
+		summarizeBy: sum
+		sourceColumn: actual
+
+		annotation SummarizationSetBy = Automatic
+
+	column fitted
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5eec7c48-88bc-55eb-a085-9e29eb019c18
+		summarizeBy: sum
+		sourceColumn: fitted
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1dfa0728-d4ff-56f7-91cd-c1d91d41d525
+		summarizeBy: sum
+		sourceColumn: forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column lower_80
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 759b9ce7-63d9-599a-b72a-9147ec739324
+		summarizeBy: sum
+		sourceColumn: lower_80
+
+		annotation SummarizationSetBy = Automatic
+
+	column upper_80
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 78569f7b-11a7-533b-a2fa-b1e22a9608dd
+		summarizeBy: sum
+		sourceColumn: upper_80
+
+		annotation SummarizationSetBy = Automatic
+
+	column lower_95
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 299e2268-37c3-541d-99b0-42507550c7ff
+		summarizeBy: sum
+		sourceColumn: lower_95
+
+		annotation SummarizationSetBy = Automatic
+
+	column upper_95
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b10d02f7-e85d-5648-ac3b-f94d8c5b428e
+		summarizeBy: sum
+		sourceColumn: upper_95
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_future
+		dataType: boolean
+		lineageTag: 0e9a0048-cd79-5ccd-8fce-7f98a791ec8f
+		summarizeBy: none
+		sourceColumn: is_future
+
+		annotation SummarizationSetBy = Automatic
+
+	partition forecast_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        Json.Document(Binary.Decompress(Binary.FromText(
+				            "rZxLj1zJcYX/CtErGZAT+YqMzLVhLwytpKWgBTGokQam6QE5lK1/7+9kVvUUh7yqurdvkyCa1dWVkZHxOCci8v75zy85ZvvXyN/08vuXP3z5vy+f/vHuj5efP7z/4fLfl4+/vPvD5ePny2d+9qf3Hy6f3/3u4+WXd58uf798/HL5F14dvVkNJY3bF6+lWGvOoaYycistJj7645cPH777z8uP7z98vrz85fc3UdpRUVKy5DEkv4nSpyw9eQrDYyopebG6RxY/LkvLA1l6vH7lKcuIw0Mpo8RSU067ZOmHZYm9lB6Kze+9lhRa7x2N1LhPHeO4CMnKCKnc1FGWmWQrweNIvXROxnfIkuJhiy3WMIi2xIoYaqmj5B5HHnu0kdJhCbLFFuxVGctnPI8ekg0v2ZDQ9oiSDx9Mrug+WLrJkpYsLffQa6+opbuXp2WR8x73mThaD75sI9cYA847nPVry3tEyG9x25pDew1ny217xE5by8Sy3ry2PbKU4z5Tciohl69CazL8lrhi3XJz1LNHlnrcTFJ2LCLeREnLdiLx1pPnGPuoeZde7A2y2GhhvIbWqhdLqhVlWY+tjzKs75HleMqpcZD+LH5lL6WlVkLEUrDilHZ5z/GMUzMHEWq/iTIDXCGaeOh9WLFSS97lRsczTk3WYqivlruOyDKpJ2evSga7tHI88ZCF28B3v5Yk5RJDH706xhJb3SHL8cSTsrVKfBv3oTa7bKV4q/zJo+wS5WiovftITiUiQKrWyMGj1hVkaqyh4VEkxpZWRMa18HaSp9dBaGoLXRnpKwx2kXOpuc53eiEmAP+c/OrNk975y6cv95LnUySvPgKSkk9JEzVfRfcSrBIgB/LmvkQfhuX1NppHcusCHyM1tlMIJAkrmOiIrVUjA/FpA6cuv5Xcj6e3e8kzDulkGeK3eZtBHMmBy+iX80BjVpeUCGkTKhCAR/cleY6YUeSd/E5PS+ck7JSCkb2IRfjft4KfonLAfJWxkAQRv84Yw3kDIQh0fa58VbmTL9kNsXDwa+4LV5TeAokC+FvWS048ILcmE1PgB/6t4OUEwTHvGoPhe9Yrsrflj6UnkhrZvhbMZppAGwqjWA6go3mbr6Xa8IdCxskghL6cpBvoJBDMMHGdz7eC1xMEx1rdAmvVgpHma4LB6CuBxDOnkK+hHjMi5noHxYIfo81jwCuBUeSGDCtqVqbkc7tYeSnJsTXPvxH9OT747x//+v6v67Xf/fDhpx/+67OCXBHZCJHvMsCeyJbb4BOdNF1OZoHfF4C16lgCtAYkkIvBUc3SycRvY/mSWr0uD+UMSUbkICTfAWGfY3ub+4/XAyDnE+E6WxdAsXo219sQoPaelwC1ZxO/q80BJ/Vkere5f7/uv1oByxuxNGLpuwzgmdS6sT4s4Wp/hVgciIeuzAhU9JMp3Zb+S7kJQKAOw9MwzyTzdDKN21rfrF8NMBdwQB3Y/mjD9oHyNygA4H0VANUT9btQC/y6lZOZ26YA8aoBwrPwRGxGMMAfTmZrG+u3DtxZ62fHAgo5i+/QQT2Zom0I4JFlf1UAAAuoUkkN7WxetqUBQcNlAiT0IPsHX4GwWjuZjW2lAberBoAJJaD+Bp0nNO+ocrW3pAGw/NUJajUggBELOlgnup/MvLacQMx4haEhfFirNw7ARm8n060tAYiEVwFIAqGLzxCR4QJ2Msn6rgB3H0lOwBxBoHxTVOlrC4YN4QP+NzIG2+uyFg5reBEFgyLagnY4dABNJRVv4YrLx0XR2E3EqRzgf4hkPZYc/B7gT0QUVk9z6aiKepMkBgT1yZIAG+Cexll3Xhx94tTeIfzuvE07yT7fCOEdcDHEjjYgleUQx3ooOFnQcLsBFMbiZpEoQ0WcWMAZZHGQJQ50KsCpDGGqm1AaUhg+q1rSiC3nia9J4+yag4QugLRHKoco1mO5YXShlwhqjpK8L0yRUWQ3wXl2sSzADTIF3IQd9jwbG4gxKsRyNKH6kYm4elH1sAAKcTQObTlGsR4KDgcH9sUi3ox+p0FmJaCApHH9GT41GRGykpNBChUnmLtRWS8UGTLkewYpBIdPkjwqdCeLlh2iWI8FF311uVLxZMvERV6Cq4E1VsFqyp1hhjgjvtlEp8qSG7tXmQRDyhFHnSQo4drRSDde8W/fJFh/ev/zz3/76dPl3X/89PHy7j8v/3v58Okf/6Q8XVRusdfytBYjWFQyHIrGfG2+tptm7RMD+gjHS69SaHsk1mpkmQjXIvPsqJH/yrb2SdFxwR7wzrtu3yDLtFAxPyyGeO8HKNc+KXzE0ULq90V6rNZUQnDSLbGmHKBdOw8EdAXTaffdtd7J+KHIlbq4RzvAvnZKMVueMd7X5bEGQeFK4KmeajrSYNvpI8UBPHcl+fkaOT8qO+mLgHKkubZTDLBGimFGQfYdq6qkiXgHBNnXQErHzBKooLx956I4DFbS4wxdsQw7wMZ2KiGqCBLGreI909EgVxE9vAsPdjLaAU62M1KoABle+0XTPUSJZRHEzCScdYSZ7VVGygSsCSYGwAh+omguNDH6AVq2d3VXzRBmetd0HgNWRPASNG+7ZiPa0dRRhP5mdgfbDJyiWQeXDMt+gJjtXLzrzH+1g2mNpC2ppROpXBHsADvbrQKoYfH7jvsoZXhI6vV2MFBKByjaTikA9jUU+yqHkzQ9jJqTCt+tjQM8bacUk0rk1+kDm4kLjhxKttH67OoeIGu7pPiqTwCMBUDLV7J5Wi0lBKnBkIiTi+3aJfDYgqAgaFwMe7mYq+oA1+uzrD4WB6qEuwjtUwGoDd/kaceFrmoIsY7UWRavSWDR4nAGOH8B+1/7W3AKdaYHgsZ8nYHhF3tAuLbYznwj2Cp1lW69QZ7bbPR8n6QdlXpw6LAAhwPw+WniZveiloH4DETYV2eLwJXAdA1LMUxzyiesnYNaXRFyWXx1LV3NOzRKJFPb0TYJ2mGZod9N7cEB9yplmgLhhAAC9uouftDT6uVhNeo6iz7nmeNeHIpZQofIQMzyInaTh0JJiX7q/45vWLwfS3n3MkO/DTsg11iGtuokEbTDZKA8CW6WXpu+GEzHcGOr2Ids3yugBZnF6yGmV5ndZG4G1FaD9590vg5bNOARnlMhNh0t+2SI4IXZzgFVy2aWa3b8cJVLRC9n25PQVTMq9YwfwhrXHATW09UBVuu11W9s4zEj22h3pR6vzQ64Rw8VRanYTQwrJ/KwjQpXH/VaZx4k78C/wAp4dd9RZn1Mv7ZKrM2u5TWccIiIdWsgS6zoRNa1tXN8fC1OqAXCNA3dCMilE8nWVnEbvHRduzQwJFGhW68ljnIix9raeL3VlUG1i211Yo2qOydSqw1jVy1sLk7sI4+Y0L2S3i5bf5TuthytXMvJpZDRgqdWCb1qLZ5IpjaUPnTOS+lwbE58qGbrA6xwIofa3LjXm5/VpnLqAIuU2vZxlnLMyXt9DW+qNpIsjJ3HlvKJhGnL1jnp6+KddNB6MtXjdpXvj4V1dnvr4Kk+qeCWKseNB5QTOdLGiYNgbifeNbVS2LOr9Ov9RI60Nb9Rxy2sa4YPtAIU7iKpJzKjzager8FtJKzN2blmw0Fb7URCtJlMQfTLyQFLQXAnG0gp9n4iD9paPJZbhLFhYsUDH7c9MxvtWFS/+zjgVlOncJRKIp0TM7IHeCIWUFWqaUWcpnTVUzT0K9Ooc3xNubAFkAD8I/c8e/0v6rm2YGrEod0R827u81hkZAJoG3RC+Hms8rsuGyBr1JpjssrSG/LB1uLI6Hr1F7rqtDVqDgrSBvKdMpsoEkQPFhK77Wc+DxsOaKmqI6wBNA2o1tUoZ1n2YaaBDZ96zmg6AIArIV+zaqubqxl5TTcOEE+ezKxU3hKiyhsAIVufuI/6PBbaVBsgHPZMDujl2mV3dTC72Dq+OxVNtowYR0fV0IvVlmIDA5g+NAbUNCuuN5rqIJlNFohI893M57HIAz2D1tAHjjRn1kloskhvWV3YNnthpWhYAMzeYDug9/k+w3Q1uoJBQ6/bHGqEVmq/nARBsn1X5PpGc8Y0i4p0aiFwln4dpkChSd2divyT7BZyQsbdbDS13NaL2XSFRJw9qQPS6sJsqD4pqhRvq2P0gPj88fL58unvl3f/9j8//ni5bNZu6uxft3J/wwnbBB+pXpDr6D2Ot3CgZ+XAETxouOmlzlnmBjzpBXBq4y0s6MnlyU4j3t3SmAZf+YKDjognk0zaoZteeyWxLLBG0LorLFZNE4eCOam+6bm9hR49bRhWMbnXol5bhkFINhI5GQHg/qZu1LNyNEXy19uAs0EIuOkcjJpjuca8y0C/Sa/Pnkur2vurhWj+5aWpHh/kpAokqj6/hUI9KUnzoa5QvXfZVnRpUrPxXZXA2Y0/zqeeVgkxK7xeyhgzcxi2SkzTXUDCV98HOA9qxKJ6+jOzkiIU8qUDFfIO3fLavXzSfIS9XpSZYdxYuwZNC8K59olRj4pR5qjyq4XOGIah6m6k6wZNS/su7NhRu2hqZOf7fkB1IUsQWu99YKftTV2qZ6N61xRv/Tp2wIdUQ8RfPeky1VvI2LMxTKMmYYXQSqbRxYQUB8Gr2Vv42LPL11FB9fYbNaSmiSkMI+XU30TNnnbTogupdn+3TVO+BmJumnK2kdNbWNqz+ugsFtqvVw+Xo4x5DwnSWsj2Jba3cLbnJLn7QMCF6va1W1SBwibs090UDTB1JV6y3bQgr9l1WRGEaODfmYeqFYvBswE5U5+KBc2XxNtUaIIApSc6VvuFLqOQmznVrhtMav4S98AnYZY6hhLAlM8RVeOzJoe8skpd4yJ5IJuge55Bs+uuV8Bt+RBr9pi07RbZzHVTmsUj3m9p4V0ntXPio0hVs6lOgHJhYNmsRvOmyDma8CD4XJNxZQY2Ps5JgqKwMJT6vR5bfrvQwn9xplj1lScmbJpIBqQhMjxnyoJ+U9Q90Y7JpDWnB/FPwo5kZD2tYErCiYk/xQSaJHc+0a7aL3KJY57kHCTzRcrrHIBEMhiP13kPrhXlCvX04cIasl5gXJMeAy+YUwWzhxV12U63uVLDAfITrG2/zFEpG8vgoAG3lmZc0JgoHI3zhZileaUf3NcULHrTUFBC6ZOk6XCCahMgeA0IT6zmrrtyeotIxBHitlFsioSxWWxixUZG08V7Tz4vgp1I176/ulo1q4lA6iBwjXkps3qr6VS2trU6NPi6ukq8uhekJw3Enk9laJt3g3q/rT7vQhOxATXEinoqMdvY/NCV16vqx1BUJRbA1EvJp/KxjeVdt4qX3aXqah9pajxKilNp2IbyExFj1ViTz2kb7K+DLlM/lXptHX29XUsktanAmJumvzQFcSrh2tr8a98wEs1DVmVr6Frc8FNp1sbRd6X2tXweJRCGZ/wrvm/sqxw1/Jbz1fKGGgti/hrk3vdshnpU93j7dXVVJIYAPHmXFNpP5VSP7F7TEiSkpHkgkoB5O5VJbejearrFPLMUBI80YEZeO5dAbR19uU4KJOHaEIEFnD4nso/Q9qMxDzh1W77qFoZbjRryq34qb9pK9TC0W8TX8K/rdnQSX2qn0qWt3bPdG9Kwrnk5B96ldQnlRI70sBWQmqb0R+2jaILC1rMHmnIwVEPDcn3O8GkIboLPUVSYWw9hMFOBWcPKJGri54RsUXdbeZf0ClE6QpIeX74iPKO0eXXHfI2yO+AWUN5GFoSIs6CvO1iYdmx5aDLO6vWpF2yvsOmi53Ms0ixwSfQn8WKYPZYjROmh2Hp2UwB1a3zLZi0poVakLii0wtQWKdL9bAeEkAQAzHkVivXzonttBlq3dcXGNdDVNA86vEyktpsnPZYZBQVdrlJXym7PgmhEDOUOOHPya9OrmmqoQw+UaLCq9QwMPUgmDPeu2+ackV0vaJFzQVkFrsoptANs6ZHgafRRw3zynemaxxrfbHrqD/rXoxf0GIsleAZ4Zz2rQoO16/Ei2LOui7HD3uOkVZphFGuBCYrMrGr1Xr70WGrVWjnRpFS8ZLHeZhdO17VrnQ+NwcU0UwfPV/e5rwelqRvHhnvGknVry663IVPQJCm/buJ/r0L/5f8B",
+				            BinaryEncoding.Base64), Compression.Deflate)),
+				        let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"month_start" = _t, #"product_name" = _t, #"metric" = _t, #"actual" = _t, #"fitted" = _t, #"forecast" = _t, #"lower_80" = _t, #"upper_80" = _t, #"lower_95" = _t, #"upper_95" = _t, #"is_future" = _t]
+				    ),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"month_start", type date},
+				        {"product_name", type text},
+				        {"metric", type text},
+				        {"actual", type number},
+				        {"fitted", type number},
+				        {"forecast", type number},
+				        {"lower_80", type number},
+				        {"upper_80", type number},
+				        {"lower_95", type number},
+				        {"upper_95", type number},
+				        {"is_future", type logical}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

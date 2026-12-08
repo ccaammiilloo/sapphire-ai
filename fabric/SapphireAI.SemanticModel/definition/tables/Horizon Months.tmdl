@@ -1,0 +1,26 @@
+table 'Horizon Months'
+	lineageTag: fd0eee5d-5157-54b6-9019-0183ad956ece
+
+	measure 'Horizon Months Value' = SELECTEDVALUE ( 'Horizon Months'[Horizon Months], 6 )
+		formatString: #,0
+		displayFolder: What If
+		lineageTag: aa32c6c6-dda6-5cf0-9fb8-3d8dbc62ca4b
+
+	column 'Horizon Months'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4000cd21-07c2-5652-b54a-f2ee31119483
+		summarizeBy: none
+		sourceColumn: [Horizon Months]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Horizon Months' = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS ( GENERATESERIES ( 3, 12, 1 ), "Horizon Months", [Value] )

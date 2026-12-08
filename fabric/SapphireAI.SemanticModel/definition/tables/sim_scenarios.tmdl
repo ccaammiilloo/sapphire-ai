@@ -1,0 +1,149 @@
+table sim_scenarios
+	lineageTag: 597e3bf2-3e17-5f29-ba75-5189e7e69239
+
+	column product_name
+		dataType: string
+		lineageTag: 2feff4e7-3921-5ea3-af41-d9745e324f42
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario
+		dataType: string
+		lineageTag: 35aa2f7b-91ef-5343-8e80-dcff405c9b83
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column recommended_monthly_budget
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f20cbbc9-796d-59e6-9625-6d7d8d61314f
+		summarizeBy: sum
+		sourceColumn: recommended_monthly_budget
+
+		annotation SummarizationSetBy = Automatic
+
+	column horizon_months
+		dataType: int64
+		formatString: 0
+		lineageTag: e93a8faf-feae-547a-9d0f-768a07128fae
+		summarizeBy: none
+		sourceColumn: horizon_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_investment
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 81c79a68-a0af-5253-9f60-cfc19db76a41
+		summarizeBy: sum
+		sourceColumn: total_investment
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue_p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9f6ac7db-92d5-5187-8ae4-82acce871f85
+		summarizeBy: sum
+		sourceColumn: revenue_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_p10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 19a20962-5407-50f6-80f1-edcfe3ac2671
+		summarizeBy: sum
+		sourceColumn: profit_p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aa8877dc-7244-522a-a145-b1768999c33c
+		summarizeBy: sum
+		sourceColumn: profit_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit_p90
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 15a69536-fe17-500a-bc74-c58a211b53d6
+		summarizeBy: sum
+		sourceColumn: profit_p90
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p10
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9761f618-c34d-5daf-8f52-e237084d7479
+		summarizeBy: sum
+		sourceColumn: roi_p10
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p50
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f0deb3a9-a548-5c56-962e-8fe3fbaa02d2
+		summarizeBy: sum
+		sourceColumn: roi_p50
+
+		annotation SummarizationSetBy = Automatic
+
+	column roi_p90
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7829b472-6fbc-5df5-bedd-c5c14b95d1fc
+		summarizeBy: sum
+		sourceColumn: roi_p90
+
+		annotation SummarizationSetBy = Automatic
+
+	column prob_profit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6829dffe-8586-5d6b-a116-936e93f6bbac
+		summarizeBy: sum
+		sourceColumn: prob_profit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition sim_scenarios = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        Json.Document(Binary.Decompress(Binary.FromText(
+				            "jVVNa1VJFPwrIWtpzvfHdoRZDAFhXIqLIFfmgcaQxDj+e6u74xBxEgJ54fW5r7urTtWp++7d+dvL6+t/TjfH2d/H7XFzf5y9/vLx43Gcvzp//eVqVi7vTvdzyUxEg/At5id+rjgqSke6VAUp56xpV42srC5NUxYUhdl9aGtEpDGXzWIVy+DAIxMJVUeRBn7bzorTWt1JVlGFXEMiI3EwDllV03DLJlHFE4mJjoHs/avnyP1xefssqZYwGd6Z4ZnzJgHAHgxqStKSPpECrxogsDVVGTahaGIeI1AsdbPijb7QoQ5yIjP12ESdijrN0EL27FrFMJUSaQdhEdMXMXpzfXf6fLq9O314hpcQ7vDBFh0eE88kIVOtckKDa2owi4bf8AgqhoYEESdeZ8AdFO3oTmbbVqChMhNkiMT/3FWcLhRQOVq7YzchU9vAH1sVrZD/Y/bn6eo4++v4dny6+f67DbUfMxO1n0u31mRoQYl7abkLJnI8FdgjhIVpyWPpOVBL65KFNgUygSxLdKIvWxua8iVLFkEQKLGq3KgQpJZiZd0mVIKyYJasnrhmH9DN/iy3Bxc+ySkcuGNg3TxRLC3VeiTBjtDLau5AdxWidsL9IMtrBJS4eDgkmaPZvtHL5OSpqY7HHltAyKrGGerkpls/dzhhWligNL69QKpfLPgkqUQHG5PkjBDosHkdTNmwDNbQpQBwM2hMXFakuDtkWGmTMfk3uDdj8+60CSukJMYfpmeNzKQA2oABc8KXu4bumMMJMzGM5bEDL77++/XmOybr+tPlh+PzcXV3dnHAfLe/u9DjMTlMzH/BQbPvNmANngOmK/miCQKRYTgiGgZcm1oU0WeYI7RB1zBBBCgwBFYqCtDbAhXwd0MaLRzfD6DhOW6rtITdd0hMSjoRIFSEvV7I7sGHT7OCAJUxHC6EU5wmgenKhO3wTBH1s1LoLmPIUQndmBz5XgJpEQ3ARBsSt2IPnAwPUi3qGF0sKwQxzkg+3SxTAQJ5X9WY2NIXMvrFik/zMmqk0CiN2fA0WSwQVz1kZgGiPlfwFWIBOvQMb0npeVZ7w8cwGwaeYyUBSHhBhETq2Xw3bLyJOW28BfFKw5StogyEBVIksLPY9KEHYPb+Bw==",
+				            BinaryEncoding.Base64), Compression.Deflate)),
+				        let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"product_name" = _t, #"scenario" = _t, #"recommended_monthly_budget" = _t, #"horizon_months" = _t, #"total_investment" = _t, #"revenue_p50" = _t, #"profit_p10" = _t, #"profit_p50" = _t, #"profit_p90" = _t, #"roi_p10" = _t, #"roi_p50" = _t, #"roi_p90" = _t, #"prob_profit" = _t]
+				    ),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"product_name", type text},
+				        {"scenario", type text},
+				        {"recommended_monthly_budget", type number},
+				        {"horizon_months", Int64.Type},
+				        {"total_investment", type number},
+				        {"revenue_p50", type number},
+				        {"profit_p10", type number},
+				        {"profit_p50", type number},
+				        {"profit_p90", type number},
+				        {"roi_p10", type number},
+				        {"roi_p50", type number},
+				        {"roi_p90", type number},
+				        {"prob_profit", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

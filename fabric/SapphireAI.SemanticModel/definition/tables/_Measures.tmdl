@@ -1,0 +1,481 @@
+table _Measures
+	lineageTag: 34ccd80f-a36c-55c1-a74c-81086b0b82bd
+
+	measure 'Ad Spend' = SUM ( fact_campaign_daily[ad_spend] )
+		formatString: $#,0
+		displayFolder: 1 Base
+		lineageTag: 48311c68-42cd-52c5-bc96-d33d87a7f2fd
+
+	measure Impressions = SUM ( fact_campaign_daily[impressions] )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 3921c5b7-1639-560e-9345-bd0cb5b02f2d
+
+	measure Clicks = SUM ( fact_campaign_daily[clicks] )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 920f7aa1-009a-5676-8d1f-0a4cfc20b384
+
+	measure Conversions = SUM ( fact_campaign_daily[conversions] )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: 9443a186-0856-54c3-9fec-a2b11a6d7b3b
+
+	measure Returns = SUM ( fact_campaign_daily[returns] )
+		formatString: #,0
+		displayFolder: 1 Base
+		lineageTag: c91ca4d4-c42c-52c6-91e7-a63845eb3a39
+
+	measure 'Gross Revenue' = SUM ( fact_campaign_daily[gross_revenue] )
+		formatString: $#,0
+		displayFolder: 1 Base
+		lineageTag: de63e08e-0173-5e79-a820-b76a223af11b
+
+	measure Refunds = SUM ( fact_campaign_daily[refund_amount] )
+		formatString: $#,0
+		displayFolder: 1 Base
+		lineageTag: b0ec0497-ff18-5f3b-a695-757a2db5b125
+
+	measure 'Net Revenue' = SUM ( fact_campaign_daily[net_revenue] )
+		formatString: $#,0
+		displayFolder: 1 Base
+		lineageTag: 6370b85f-65ef-5625-b68a-f7d90abe08cb
+
+	measure COGS = SUM ( fact_campaign_daily[cogs] )
+		formatString: $#,0
+		displayFolder: 1 Base
+		lineageTag: 63856a1b-1327-5cf9-90eb-48eff487714d
+
+	measure 'Shipping Cost' = SUM ( fact_campaign_daily[shipping_cost] )
+		formatString: $#,0
+		displayFolder: 1 Base
+		lineageTag: b41acf3e-2b95-50cb-8e99-7b1755af9105
+
+	measure 'Gross Profit' = SUM ( fact_campaign_daily[gross_profit] )
+		formatString: $#,0
+		displayFolder: 1 Base
+		lineageTag: 77c5574c-a2e1-517f-8ab4-7877429e0449
+
+	measure 'Contribution Profit' = SUM ( fact_campaign_daily[contribution_profit] )
+		formatString: $#,0
+		displayFolder: 1 Base
+		lineageTag: fcf0cd38-aa3e-50f5-ae04-8e344667401a
+
+	measure CTR = DIVIDE ( [Clicks], [Impressions] )
+		formatString: 0.00%
+		displayFolder: 2 Efficiency
+		lineageTag: a0c22d76-4e21-5e25-be70-8f72b7516d40
+
+	measure CPC = DIVIDE ( [Ad Spend], [Clicks] )
+		formatString: $#,0.00
+		displayFolder: 2 Efficiency
+		lineageTag: 5d99aecb-1733-5b40-9029-612f33fa111a
+
+	measure CPM = DIVIDE ( [Ad Spend], [Impressions] ) * 1000
+		formatString: $#,0.00
+		displayFolder: 2 Efficiency
+		lineageTag: e610094e-0c69-53f5-9fa0-4c1c7a6aa9b9
+
+	measure 'Conversion Rate' = DIVIDE ( [Conversions], [Clicks] )
+		formatString: 0.00%
+		displayFolder: 2 Efficiency
+		lineageTag: fc8f7c91-5974-5dd3-92c3-d7d80f0d45af
+
+	measure CAC = DIVIDE ( [Ad Spend], [Conversions] )
+		formatString: $#,0.00
+		displayFolder: 2 Efficiency
+		lineageTag: 7e584ff4-48b7-55a7-96fe-8665379a6486
+
+	measure ROAS = DIVIDE ( [Net Revenue], [Ad Spend] )
+		formatString: #,0.00
+		displayFolder: 2 Efficiency
+		lineageTag: c1808199-a737-5dc6-8886-2024955b799c
+
+	measure ROI = DIVIDE ( [Contribution Profit], [Ad Spend] )
+		formatString: 0.0%
+		displayFolder: 2 Efficiency
+		lineageTag: fe1840f9-de32-5e97-9d2b-ef9277dee512
+
+	measure AOV = DIVIDE ( [Net Revenue], [Conversions] - [Returns] )
+		formatString: $#,0.00
+		displayFolder: 2 Efficiency
+		lineageTag: aa876c34-a17b-563b-928e-00d2f26af674
+
+	measure 'Return Rate' = DIVIDE ( [Returns], [Conversions] )
+		formatString: 0.0%
+		displayFolder: 2 Efficiency
+		lineageTag: 5feaa6a7-7e47-5d6c-a414-f20065b1d6be
+
+	measure 'Contribution Margin %' = DIVIDE ( [Gross Profit], [Net Revenue] )
+		formatString: 0.0%
+		displayFolder: 2 Efficiency
+		lineageTag: 1c2f3165-85c4-5918-b95f-c0fb57476a57
+
+	measure 'Break Even ROAS' = DIVIDE ( 1, [Contribution Margin %] )
+		formatString: #,0.00
+		displayFolder: 2 Efficiency
+		lineageTag: ee02d163-a9fb-5422-8ccb-a777e83f25ec
+
+	measure 'Net Revenue LM' = CALCULATE ( [Net Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+		formatString: $#,0
+		displayFolder: 3 Time
+		lineageTag: 0b4be2f9-497b-5e43-89f1-ecfab3df7844
+
+	measure 'Net Revenue MoM %' = DIVIDE ( [Net Revenue] - [Net Revenue LM], [Net Revenue LM] )
+		formatString: 0.0%
+		displayFolder: 3 Time
+		lineageTag: fc719995-af2e-5ef4-a61e-2c766a19a7d8
+
+	measure 'Net Revenue PY' = CALCULATE ( [Net Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+		formatString: $#,0
+		displayFolder: 3 Time
+		lineageTag: 47e1fdfc-7fdf-5aa3-ac00-22263bfbd378
+
+	measure 'Net Revenue YoY %' = DIVIDE ( [Net Revenue] - [Net Revenue PY], [Net Revenue PY] )
+		formatString: 0.0%
+		displayFolder: 3 Time
+		lineageTag: b5cde5e3-be63-5e39-af7a-bce29a8a824b
+
+	measure 'Net Revenue Rolling 3M' =
+			CALCULATE ( [Net Revenue],
+			    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH ) )
+		formatString: $#,0
+		displayFolder: 3 Time
+		lineageTag: 404bcfbe-1c8c-5bfc-b8ad-3b98b9f3f888
+
+	measure 'ROI Rolling 3M' =
+			CALCULATE ( [ROI],
+			    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH ) )
+		formatString: 0.0%
+		displayFolder: 3 Time
+		lineageTag: 433cbf7f-816f-50a2-9886-c12a85b9a31c
+
+	measure 'Last Data Date' = CALCULATE ( MAX ( dim_date[date] ), dim_date[is_future] = FALSE () )
+		formatString: yyyy-mm-dd
+		displayFolder: 3 Time
+		lineageTag: 85b654be-08cc-54e4-ad7e-8a59bd850ca4
+
+	measure 'Product Rank by ROI' =
+			IF ( HASONEVALUE ( dim_product[product_name] ),
+			    RANKX ( ALL ( dim_product[product_name] ), [ROI], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: 4 Ranking
+		lineageTag: c158f904-454e-56f5-96c7-19666fed0046
+
+	measure 'Best Product by ROI' =
+			VAR t = ADDCOLUMNS ( VALUES ( dim_product[product_name] ), "@roi", [ROI] )
+			RETURN MAXX ( TOPN ( 1, t, [@roi], DESC ), dim_product[product_name] )
+		displayFolder: 4 Ranking
+		lineageTag: cf957bd2-f028-50af-813b-fd765d995385
+
+	measure 'Campaign Rank by ROI' =
+			IF ( HASONEVALUE ( dim_campaign[campaign_name] ),
+			    RANKX ( ALL ( dim_campaign[campaign_name] ), [ROI], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: 4 Ranking
+		lineageTag: f8d7705f-df1f-575b-9b3d-2dc293286ca1
+
+	measure 'ROAS vs Break Even' = [ROAS] - [Break Even ROAS]
+		formatString: #,0.00
+		displayFolder: 4 Ranking
+		lineageTag: f3c830d0-6104-588d-8ecb-03f8b2408291
+
+	measure 'Selected Scenario' = SELECTEDVALUE ( Scenario[Scenario], "Base" )
+		displayFolder: 5 Simulator
+		lineageTag: 5014932d-0bfd-5385-af6b-567420a3a2fc
+
+	measure 'Recommended Product' = MAX ( sim_recommendation[recommended_product] )
+		displayFolder: 5 Simulator
+		lineageTag: 4a64d35e-d1ab-54d0-abf2-d67e9898890a
+
+	measure 'Recommended Monthly Budget' = MAX ( sim_recommendation[recommended_monthly_budget] )
+		formatString: $#,0
+		displayFolder: 5 Simulator
+		lineageTag: e627d3fe-438e-534c-b56a-8fefdddc7418
+
+	measure 'Recommended Total Investment' = MAX ( sim_recommendation[total_investment] )
+		formatString: $#,0
+		displayFolder: 5 Simulator
+		lineageTag: d5bf8e69-981d-57be-a599-a2dc57bfb3c6
+
+	measure 'MC ROI P10' =
+			VAR s = [Selected Scenario]
+			VAR p = [Recommended Product]
+			RETURN CALCULATE ( MAX ( sim_scenarios[roi_p10] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
+		formatString: 0.0%
+		displayFolder: 5 Simulator
+		lineageTag: 08415210-35bd-52b0-ae8e-53221c97714b
+
+	measure 'MC ROI P50' =
+			VAR s = [Selected Scenario]
+			VAR p = [Recommended Product]
+			RETURN CALCULATE ( MAX ( sim_scenarios[roi_p50] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
+		formatString: 0.0%
+		displayFolder: 5 Simulator
+		lineageTag: 6099fedf-71a8-5613-aa65-29beaa78f9bf
+
+	measure 'MC ROI P90' =
+			VAR s = [Selected Scenario]
+			VAR p = [Recommended Product]
+			RETURN CALCULATE ( MAX ( sim_scenarios[roi_p90] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
+		formatString: 0.0%
+		displayFolder: 5 Simulator
+		lineageTag: 5a4a9595-45ce-5904-b234-dbf6e0e80e15
+
+	measure 'MC Profit P50' =
+			VAR s = [Selected Scenario]
+			VAR p = [Recommended Product]
+			RETURN CALCULATE ( MAX ( sim_scenarios[profit_p50] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
+		formatString: $#,0
+		displayFolder: 5 Simulator
+		lineageTag: 07d268b9-c768-5c7f-b227-e80094c4d01c
+
+	measure 'MC Probability of Profit' =
+			VAR s = [Selected Scenario]
+			VAR p = [Recommended Product]
+			RETURN CALCULATE ( MAX ( sim_scenarios[prob_profit] ), sim_scenarios[scenario] = s, sim_scenarios[product_name] = p, REMOVEFILTERS ( dim_product ) )
+		formatString: 0.0%
+		displayFolder: 5 Simulator
+		lineageTag: de77425d-ca11-5528-87f7-fd797900d60d
+
+	measure 'Selected Sim Product' =
+			// one product picked in the slicer, otherwise the recommended product
+			IF ( HASONEVALUE ( dim_product[product_name] ), VALUES ( dim_product[product_name] ), [Recommended Product] )
+		displayFolder: 5 Simulator
+		lineageTag: 7e83587c-9756-5eb9-810e-2bd65d654668
+
+	measure 'Budget Curve Profit P50' =
+			VAR p = [Selected Sim Product]
+			RETURN CALCULATE ( SUM ( sim_budget_curve[profit_p50] ), sim_budget_curve[product_name] = p, REMOVEFILTERS ( dim_product ) )
+		formatString: $#,0
+		displayFolder: 5 Simulator
+		lineageTag: 749a0dd1-8906-5dd7-a2a2-85488ba9e489
+
+	measure 'Budget Curve Profit P10' =
+			VAR p = [Selected Sim Product]
+			RETURN CALCULATE ( SUM ( sim_budget_curve[profit_p10] ), sim_budget_curve[product_name] = p, REMOVEFILTERS ( dim_product ) )
+		formatString: $#,0
+		displayFolder: 5 Simulator
+		lineageTag: 07a9555f-1942-5149-97f6-cee37e39428a
+
+	measure 'Budget Curve Profit P90' =
+			VAR p = [Selected Sim Product]
+			RETURN CALCULATE ( SUM ( sim_budget_curve[profit_p90] ), sim_budget_curve[product_name] = p, REMOVEFILTERS ( dim_product ) )
+		formatString: $#,0
+		displayFolder: 5 Simulator
+		lineageTag: 46e5acdf-9198-54fe-9ee9-ab53a19e5e35
+
+	measure 'Allocated Budget' = SUM ( sim_allocation[allocated_budget] )
+		formatString: $#,0
+		displayFolder: 5 Simulator
+		lineageTag: 9581346a-c609-59de-893a-fa8880f6a690
+
+	measure 'Allocation Expected Profit' = SUM ( sim_allocation[expected_monthly_profit] )
+		formatString: $#,0
+		displayFolder: 5 Simulator
+		lineageTag: cd7daa35-4243-5614-8b1f-b380f1e8c00a
+
+	measure 'WhatIf Revenue' =
+			VAR p = [Selected Sim Product]
+			VAR b = [Monthly Budget Value]
+			VAR m = [Horizon Months Value]
+			VAR lvl = SELECTEDVALUE ( Scenario[Level], 1 )
+			VAR shift = SELECTEDVALUE ( Scenario[Beta Shift], 0 )
+			RETURN
+			    SUMX ( FILTER ( ALL ( sim_response_curves ), sim_response_curves[product_name] = p ),
+			        sim_response_curves[current_monthly_revenue] * lvl
+			            * POWER ( DIVIDE ( b, sim_response_curves[current_monthly_spend] ), sim_response_curves[beta] + shift ) ) * m
+		formatString: $#,0
+		displayFolder: 6 What If
+		lineageTag: 2d8cbd21-7608-5c75-9738-7f6304bab48b
+
+	measure 'WhatIf Investment' = [Monthly Budget Value] * [Horizon Months Value]
+		formatString: $#,0
+		displayFolder: 6 What If
+		lineageTag: fe2f2412-8305-5791-9261-8161bfa249a0
+
+	measure 'WhatIf Profit' =
+			VAR p = [Selected Sim Product]
+			VAR margin = CALCULATE ( MAX ( sim_response_curves[contribution_margin] ), ALL ( sim_response_curves ), sim_response_curves[product_name] = p )
+			RETURN margin * [WhatIf Revenue] - [WhatIf Investment]
+		formatString: $#,0
+		displayFolder: 6 What If
+		lineageTag: 63dfc126-2e81-566e-bd02-3e46298e9c34
+
+	measure 'WhatIf ROI' = DIVIDE ( [WhatIf Profit], [WhatIf Investment] )
+		formatString: 0.0%
+		displayFolder: 6 What If
+		lineageTag: 21b5f58a-ca6b-5a58-b54b-75e428f615c8
+
+	measure 'WhatIf Marginal ROAS' =
+			// extra contribution from the next $1,000 per month, per $1 spent
+			VAR p = [Selected Sim Product]
+			VAR b = [Monthly Budget Value]
+			VAR lvl = SELECTEDVALUE ( Scenario[Level], 1 )
+			VAR shift = SELECTEDVALUE ( Scenario[Beta Shift], 0 )
+			RETURN
+			    SUMX ( FILTER ( ALL ( sim_response_curves ), sim_response_curves[product_name] = p ),
+			        sim_response_curves[contribution_margin] * sim_response_curves[current_monthly_revenue] * lvl
+			          * ( POWER ( DIVIDE ( b + 1000, sim_response_curves[current_monthly_spend] ), sim_response_curves[beta] + shift )
+			            - POWER ( DIVIDE ( b, sim_response_curves[current_monthly_spend] ), sim_response_curves[beta] + shift ) ) ) / 1000
+		formatString: #,0.00
+		displayFolder: 6 What If
+		lineageTag: 05fc9d70-3a18-5621-b76a-78ea80f85f3d
+
+	measure 'Actual Value' = SUM ( forecast_monthly[actual] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: fc37a0b5-d70e-5152-9f6b-d6cd1f2365fb
+
+	measure 'Fitted Value' = SUM ( forecast_monthly[fitted] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: 73cef16c-3e4c-5bfd-b2eb-becd45840006
+
+	measure 'Forecast Value' = SUM ( forecast_monthly[forecast] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: 29512caa-e541-5ea5-b190-20a5bb5e2ef3
+
+	measure 'Forecast Lower 80' = SUM ( forecast_monthly[lower_80] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: 74615ddb-7987-5678-b9f1-93101b4883d9
+
+	measure 'Forecast Upper 80' = SUM ( forecast_monthly[upper_80] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: 69d96ff9-5d21-5655-b286-3b3c87ba28bf
+
+	measure 'Forecast Lower 95' = SUM ( forecast_monthly[lower_95] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: 8dcc946f-acba-5643-bcd6-1e0325389c14
+
+	measure 'Forecast Upper 95' = SUM ( forecast_monthly[upper_95] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: ea513668-6294-54f8-b14d-f5ab7650c47b
+
+	measure 'Actual or Forecast' = COALESCE ( [Actual Value], [Forecast Value] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: 07e9b0d9-963f-5985-ba59-efddc224cfbc
+
+	measure 'Next 6M Forecast' = SUM ( forecast_accuracy[next_6m_forecast] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: d2497821-4f5a-52df-a1c2-0d4227407b54
+
+	measure 'Last 6M Actual' = SUM ( forecast_accuracy[last_6m_actual] )
+		formatString: $#,0
+		displayFolder: 7 Forecast
+		lineageTag: fa345752-b855-5c6e-92fe-9b2c79f25ab7
+
+	measure 'Forecast Growth %' = DIVIDE ( [Next 6M Forecast] - [Last 6M Actual], [Last 6M Actual] )
+		formatString: 0.0%
+		displayFolder: 7 Forecast
+		lineageTag: 2af929d0-bc7e-526a-afb8-8bcf8990fe00
+
+	measure 'Forecast MAPE' = AVERAGE ( forecast_accuracy[mape] )
+		formatString: 0.0%
+		displayFolder: 7 Forecast
+		lineageTag: e56dba1b-5926-5b58-9865-cb882f53078f
+
+	measure 'Forecast Trend per Month' = AVERAGE ( forecast_accuracy[monthly_trend_pct] )
+		formatString: 0.0%
+		displayFolder: 7 Forecast
+		lineageTag: eda5e313-87ea-5222-8993-0a51c794c4c3
+
+	measure 'Alert Count' = COUNTROWS ( fact_alerts )
+		formatString: #,0
+		displayFolder: 8 Alerts
+		lineageTag: 13e1b3d2-1ef1-54fc-b275-4e669fe985e7
+
+	measure 'High Alerts' = CALCULATE ( [Alert Count], fact_alerts[severity] = "High" )
+		formatString: #,0
+		displayFolder: 8 Alerts
+		lineageTag: 3fa9b5d1-ed66-56ba-ab3e-52face263407
+
+	measure 'Latest Alert Week' = CALCULATE ( MAX ( fact_alerts[week_start] ), ALL ( fact_alerts ) )
+		formatString: yyyy-mm-dd
+		displayFolder: 8 Alerts
+		lineageTag: ad953ad3-2024-544d-858e-fbb426df4cff
+
+	measure 'Alerts Latest Week' =
+			VAR w = [Latest Alert Week]
+			RETURN CALCULATE ( [Alert Count], fact_alerts[week_start] = w )
+		formatString: #,0
+		displayFolder: 8 Alerts
+		lineageTag: a0292d47-fdd6-5228-9fe1-490712c7cc07
+
+	measure 'High Alerts Latest Week' =
+			VAR w = [Latest Alert Week]
+			RETURN CALCULATE ( [Alert Count], fact_alerts[week_start] = w, fact_alerts[severity] = "High" )
+		formatString: #,0
+		displayFolder: 8 Alerts
+		lineageTag: ad40c5b3-96d9-528b-a0a3-01bfabd5fcd3
+
+	measure 'Alerts Last 12 Weeks' =
+			VAR w = [Latest Alert Week]
+			RETURN CALCULATE ( [Alert Count], fact_alerts[week_start] > w - 84 )
+		formatString: #,0
+		displayFolder: 8 Alerts
+		lineageTag: 244c0880-3e09-55c3-a24d-d851866fc6aa
+
+	measure 'Avg Drop vs Baseline' = AVERAGE ( fact_alerts[pct_vs_baseline] )
+		formatString: 0.0%
+		displayFolder: 8 Alerts
+		lineageTag: 52a3d2e9-ae90-581d-b633-0878565657b7
+
+	measure 'Alert Status' =
+			SWITCH ( TRUE (),
+			    [High Alerts Latest Week] > 0, "Action needed",
+			    [Alerts Latest Week] > 0, "Watch",
+			    "All clear" )
+		displayFolder: 8 Alerts
+		lineageTag: 41db7662-522b-5dce-8133-50d528e07767
+
+	measure 'Alert Status Color' = SWITCH ( [Alert Status], "Action needed", "#7A1F3D", "Watch", "#B8935A", "#2E7D4F" )
+		displayFolder: 8 Alerts
+		lineageTag: 9be47f47-c9d3-5d25-a9ff-097b4fab9ab4
+
+	measure 'Severity Color' = IF ( SELECTEDVALUE ( fact_alerts[severity] ) = "High", "#7A1F3D", "#B8935A" )
+		displayFolder: 8 Alerts
+		lineageTag: 67b2011a-1b8e-5c42-afa3-5dbf659d035f
+
+	measure 'Recommendation Headline' =
+			"Invest in " & [Recommended Product] & ": about "
+			    & FORMAT ( [Recommended Monthly Budget], "$#,0" ) & " per month for "
+			    & MAX ( sim_recommendation[horizon_months] ) & " months"
+		displayFolder: 9 AI Insights
+		lineageTag: 42c048c2-2f92-5987-87f5-c5eea4b7456b
+
+	measure 'Scenario Summary' =
+			[Selected Scenario] & " scenario: median ROI " & FORMAT ( [MC ROI P50], "0%" )
+			    & " (80% range " & FORMAT ( [MC ROI P10], "0%" ) & " to " & FORMAT ( [MC ROI P90], "0%" ) & ")"
+		displayFolder: 9 AI Insights
+		lineageTag: ad70bbd9-b67a-5ce8-b94a-406eb94a12bf
+
+	measure 'Insight Count' = COUNTROWS ( ai_insights )
+		formatString: #,0
+		displayFolder: 9 AI Insights
+		lineageTag: 7e6ddc39-7afc-5112-bdd4-0998d33a6404
+
+	measure Disclaimer = "All figures are SIMULATED from a seeded synthetic dataset. They are not real Sapphire Magazine results."
+		displayFolder: 9 AI Insights
+		lineageTag: dbc7a334-0495-5608-aa1f-e7bc9c006457
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d00207c3-c54b-519c-b368-9aa362dd136c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition _Measures = calculated
+		mode: import
+		source = { 1 }

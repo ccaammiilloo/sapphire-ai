@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Sapphire AI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fb56e9be-2c80-5c47-8d81-34e688c4e176"
+  }
+}

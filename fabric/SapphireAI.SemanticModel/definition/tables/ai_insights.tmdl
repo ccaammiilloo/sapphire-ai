@@ -1,0 +1,59 @@
+table ai_insights
+	lineageTag: 38dbb2d1-a885-5005-9ecf-142ddb5675f8
+
+	column insight_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8db25af3-5105-55b7-a4f4-d9e781fdc782
+		summarizeBy: none
+		sourceColumn: insight_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: d9b12a64-bde8-58df-8aa3-9f23c96d082a
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column headline
+		dataType: string
+		lineageTag: eb678414-df5a-50c7-a95f-85aa62b4df6a
+		summarizeBy: none
+		sourceColumn: headline
+
+		annotation SummarizationSetBy = Automatic
+
+	column detail
+		dataType: string
+		lineageTag: d4a593a2-0f6c-54e0-9f7d-3e1929fa3513
+		summarizeBy: none
+		sourceColumn: detail
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ai_insights = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(
+				        Json.Document(Binary.Decompress(Binary.FromText(
+				            "lZZdT9tKEIb/yggRCVQT+SO2A1zRHNpy1JYKkHqBerGxx/EqG6+1u07g35+ZdXKaFAzqFcSe2X3m3Zl3/fh4FB0FRz9rWdTQGl12haPfX7unzjzDHbZKFLjCxsFXbCxaqIUFVyNYZ3SzQOsAC93olSws5d2u0fjXVacUtGikLkE6MOg602AJk3F0/gR3t1f3IJoSojwd0a8b0A2IEmyL9PCEFnRGzjsn+XHlaM3Z7ef7YLuM9am2lm0rm8VpABvpaphdzUBXcJxlY/iOTw7mBHcB96Jta2kQPskG4V/coKLChIM06Xfmtf4PukOLZo0w01WFyGFxMhof/Qoej2Iq74vewKoravr3pllz8WKuOwfHaRaEYcgFw4rga5ANDGpI2Q81LS0tHCdJn6lZuKxPtmO48W9ZyJWmXehgKunEXCEoXKOi5a0sEdxGw6ITpjRCKnsBjaZ4KsPVooH4CYrOGN6315WYdMMnh23gyyYGhYKraGAajqCgtAJZxX5DzmAGOg+WRThJ0hTCYq9IQoVcP7VYODrY/mjoyWw/2BbYCGqCC1hhKWkbVjwKoxEF8o5GUA/5vZ2GKJ6MLneBBz2wxSG1zoM4iQ/VunzJHYXh9tQmrzJ+pBoG2CbpIVsUnfdwefIO3GSaB1H2N3Dpq3C3rZMraZ0sBhDzPxEnmUeMw/wdxJQQ0yz6C8SMT5ReN6i4bz9yz7dClj6HHkKlzXCnX8BnrRfUtfcojB+bg98HtpD1tnDpO26DYvliqw1Zz4NcPugld27CKWO4XlHrHwwLVpUsJEPsM9LYEOLW4YB08U6mSGkW3xZCbbs6J8o7aZe+lb0L0OKClqdhWAmzoD9U5jM7lqfzev8O5hOiBLYN+MHvrS6k6BmKPmQuDKpnmBsq0jJYE1AULBFb9ko6SfRFeZfzQgVA2Y7iHQcI5rHd3BZGtr1HNswhbEezr2SF1EAIa6G6bU1T4vtExkCzy+4+YHfkH+ybu74AS5pY+BBTo61JKjaKbG+hfhzzScpvj+PpJAjzCEThOqEuoWtKNOqZDJrBie9DOI5Gvx3yEmqtSjZPNIaqO/l29eP6FHZuez5AvO/iA7xRPsSb5WEQppnnTfNJMM2nb/LG7/OmW94oPAR+YyRehU6HmKdJHsSkKzNPw4gui+QN5mh8/j5zvGPmm/9KoWHgL3JRD92W1GH93AX9zX2WZ+xAPxGXbBrf9RqiLCD/ienuJf+nUbPcltLaDjnb0pAFNI5YLJnGN7Molgx+Mnu4gxpVGbBl7TKNcPQNgUqdblHjF6jDnyiUf2AzwR6ThbMsHYb/B5X0RkGI865coIPS6BZO5Ko1aPsV/Fz6G3WfMBkW84+vCuL7hk7AVWkJjco/m7ylJ48936WEJLqSjI2suqJHC9LWq7ej+PUf",
+				            BinaryEncoding.Base64), Compression.Deflate)),
+				        let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"insight_id" = _t, #"category" = _t, #"headline" = _t, #"detail" = _t]
+				    ),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"insight_id", Int64.Type},
+				        {"category", type text},
+				        {"headline", type text},
+				        {"detail", type text}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation

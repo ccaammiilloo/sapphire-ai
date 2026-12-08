@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Sapphire AI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "694ed04d-490d-5f4d-bb05-e9f75573852f"
+  }
+}
