@@ -227,7 +227,7 @@ def main():
     for name, f in out:
         f.savefig(PREVIEW_DIR / name, facecolor=IVORY)
         plt.close(f)
-        print(f"  previews/{name}")
+        print(f"  docs/mockups/{name}")
     con.close()
 
 

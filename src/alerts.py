@@ -3,7 +3,7 @@
 Reads the weekly series from the DuckDB view v_alert_series (product by channel,
 and product across all channels). For each week it compares every metric to the
 average of the previous 8 weeks:
-    flag when  change vs baseline <= -20%  AND  z score <= -2
+    flag when  change vs baseline <= -25%  AND  z score <= -2
     severity   High when change <= -35% or z <= -3, otherwise Medium
 It also guesses a likely driver from the other metrics of the same series.
 

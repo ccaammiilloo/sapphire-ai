@@ -8,7 +8,7 @@ POWERBI_DIR = DATA_DIR / "powerbi"
 DB_PATH = DATA_DIR / "sapphire.duckdb"
 SQL_DIR = ROOT / "sql"
 OUTBOX_DIR = ROOT / "outbox"
-PREVIEW_DIR = ROOT / "previews"
+PREVIEW_DIR = ROOT / "docs" / "mockups"
 
 SEED = 20261125
 START_DATE = "2025-05-01"

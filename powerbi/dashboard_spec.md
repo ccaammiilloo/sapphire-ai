@@ -3,7 +3,7 @@
 Canvas 16:9 (1280 x 720). Theme: `powerbi/sapphire_theme.json` (ivory page, navy titles, gold accents, Georgia headings).
 Every page has the same header band (navy rectangle, "SAPPHIRE AI" in gold, page title in white) and the
 disclaimer card in the footer using the measure `[Disclaimer]`.
-Preview mockups of each page, rendered from the same data, are in `previews/`.
+Preview mockups of each page, rendered from the same data, are in docs/mockups/. The real Power BI Service screenshots are in images/powerbi/.
 
 ## Data model
 

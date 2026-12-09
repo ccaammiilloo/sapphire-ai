@@ -5,7 +5,7 @@
 
 You need Windows with Power BI Desktop (free from the Microsoft Store). The repo was built on Linux, where a
 .pbix file cannot be authored, so this guide assembles it from the files in this folder.
-Look at `previews/*.png` first to see the target design.
+Look at `docs/mockups/*.png` first to see the target design.
 
 ## 1. Prepare the data
 1. Clone or copy the repo to Windows, for example `C:\Users\Camilo\sapphire-ai`.
@@ -46,7 +46,7 @@ Tip: Tabular Editor (free version 2) can paste many measures at once if you pref
 
 ## 7. Pages
 Build the seven pages in `dashboard_spec.md`: Executive Overview, Product Comparison, Campaign Performance,
-Investment Simulator, Forecast, Alerts, AI Insights. Match the previews in `previews/`.
+Investment Simulator, Forecast, Alerts, AI Insights. Match the previews in `docs/mockups/`.
 
 ## 8. Check the numbers
 With no filters, the cards should show about: Net Revenue $5.01M, Ad Spend $1.54M, ROAS 3.25x, ROI 87%.

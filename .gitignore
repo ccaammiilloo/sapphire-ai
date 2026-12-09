@@ -21,3 +21,8 @@ data/*.duckdb.wal
 # OS
 .DS_Store
 Thumbs.db
+
+# Full synthetic dataset and warehouse: rebuilt by src/run_pipeline.py (a small sample is in data/sample/)
+data/raw/
+data/powerbi/
+data/*.duckdb
